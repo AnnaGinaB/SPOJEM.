@@ -1,35 +1,54 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import LiquidEther from './components/LiquidEther';
 import Logo from './components/Logo';
 
-const INTRO_KEY = 'spojem-intro-seen';
 const LIQUID_START_MS = 1200; // the moment the dot lands
 
-// Play the logo intro once per visit, and never for people who turned animations off.
-function shouldPlayIntro() {
+function prefersReducedMotion() {
   try {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-    if (sessionStorage.getItem(INTRO_KEY)) return false;
-    sessionStorage.setItem(INTRO_KEY, '1');
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   } catch {
-    // storage unavailable: just play it
+    return false;
   }
-  return true;
 }
 
 export default function App() {
-  const [playIntro] = useState(shouldPlayIntro);
-  const [liquidOn, setLiquidOn] = useState(!playIntro);
+  // run = which intro is playing (0 = none yet). Clicking the logo replays it.
+  const [run, setRun] = useState(0);
+  const [liquidOn, setLiquidOn] = useState(false);
 
+  const play = useCallback(() => setRun(r => r + 1), []);
+
+  // Start the intro only once the page is actually on screen.
   useEffect(() => {
-    if (!playIntro) return undefined;
+    if (prefersReducedMotion()) {
+      setLiquidOn(true);
+      return undefined;
+    }
+    if (!document.hidden) {
+      play();
+      return undefined;
+    }
+    const onVisible = () => {
+      if (!document.hidden) {
+        document.removeEventListener('visibilitychange', onVisible);
+        play();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [play]);
+
+  // The liquid wakes up as the dot lands (first intro only; replays keep it running).
+  useEffect(() => {
+    if (run !== 1) return undefined;
     const t = setTimeout(() => setLiquidOn(true), LIQUID_START_MS);
     return () => clearTimeout(t);
-  }, [playIntro]);
+  }, [run]);
 
   return (
     <main className="hero">
-      <div className={`hero__bg${playIntro ? ' hero__bg--intro' : ''}`}>
+      <div className={`hero__bg${liquidOn ? ' hero__bg--on' : ''}`}>
         {liquidOn && (
           <LiquidEther
             colors={['#ef4444', '#ef4444', '#ef4444']}
@@ -39,13 +58,14 @@ export default function App() {
             autoDemo={true}
             autoSpeed={0.5}
             autoIntensity={2.2}
-            intro={playIntro}
           />
         )}
       </div>
 
       <h1 className="hero__logo">
-        <Logo animate={playIntro} />
+        <button type="button" className="hero__replay" onClick={play} aria-label="Přehrát animaci loga">
+          <Logo key={run} animate={run > 0} hidden={run === 0 && !liquidOn} />
+        </button>
       </h1>
     </main>
   );

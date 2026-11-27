@@ -44,16 +44,28 @@ body {
   width: min(88vw, 1000px);
 }
 
-/* The liquid wakes up as the logo's dot lands */
-.hero__bg--intro {
-  animation: hero-liquid-in 1600ms ease-out 1200ms both;
+/* The liquid fades in as the logo's dot lands */
+.hero__bg {
+  opacity: 0;
+  transition: opacity 1600ms ease-out;
 }
 
-@keyframes hero-liquid-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.hero__bg--on {
+  opacity: 1;
+}
+
+.hero__replay {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.hero__replay:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 12px;
+  border-radius: 4px;
 }

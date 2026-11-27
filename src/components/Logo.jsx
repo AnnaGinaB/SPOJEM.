@@ -21,13 +21,14 @@ const ENTER = [
   { cls: 'logo__dot', dx: 0, dy: 0 },
 ];
 
-export default function Logo({ className = '', animate = false }) {
+export default function Logo({ className = '', animate = false, hidden = false }) {
   return (
     <svg
       className={`logo${animate ? ' logo--intro' : ''} ${className}`}
       viewBox="55 79 1218 189"
       role="img"
       aria-label="SPOJEM."
+      style={hidden ? { visibility: 'hidden' } : undefined}
     >
       <path className="logo__white" fillRule="evenodd" d={WHITE} />
       <g className="logo__red">
