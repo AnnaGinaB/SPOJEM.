@@ -1,4 +1,7 @@
 // Team members. `slug` is used in the link (#gina, #tadeas), `work` is their personal portfolio.
+// Photos live in /public; BASE_URL keeps the paths working wherever the site is hosted.
+const img = path => `${import.meta.env.BASE_URL}${path}`;
+
 const TEAM = [
   {
     slug: 'gina',
@@ -11,9 +14,9 @@ const TEAM = [
     // Portfolio grouped into categories (shown as tabs). Each item: { cat, src? } – src = photo file once added.
     categories: ['Maturitní plesy', 'Akce', 'Portréty'],
     work: [
-      { cat: 'Maturitní plesy' },
-      { cat: 'Maturitní plesy' },
-      { cat: 'Maturitní plesy' },
+      { cat: 'Maturitní plesy', src: img('portfolio/gina/ples-1.jpg'), alt: 'Maturitní ples – portrét u baru' },
+      { cat: 'Maturitní plesy', src: img('portfolio/gina/ples-2.jpg'), alt: 'Maturitní ples – smích na parketu' },
+      { cat: 'Maturitní plesy', src: img('portfolio/gina/ples-3.jpg'), alt: 'Maturitní ples – kamarádky před logem' },
       { cat: 'Akce' },
       { cat: 'Akce' },
       { cat: 'Akce' },
