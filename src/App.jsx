@@ -3,6 +3,7 @@ import LiquidEther from "./components/LiquidEther";
 import Logo from "./components/Logo";
 import HeroIntro from "./components/HeroIntro";
 import Nav from "./components/Nav";
+import Marquee from "./components/Marquee";
 
 const LIQUID_START_MS = 1450; // the moment the dot lands
 
@@ -168,6 +169,7 @@ export default function App() {
           </svg>
         </a>
       </main>
+      <Marquee />
     </>
   );
 }
