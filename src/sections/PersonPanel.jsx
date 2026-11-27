@@ -10,9 +10,13 @@ const fromHash = () => bySlug(window.location.hash.slice(1)) || null;
 // Closing goes back to the "O nás" section; the browser's back button closes it too.
 export default function PersonPanel() {
   const [person, setPerson] = useState(fromHash);
+  const [cat, setCat] = useState('Vše');
 
   useEffect(() => {
-    const onHash = () => setPerson(fromHash());
+    const onHash = () => {
+      setPerson(fromHash());
+      setCat('Vše');
+    };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
@@ -34,6 +38,8 @@ export default function PersonPanel() {
 
   if (!person) return null;
   const other = TEAM.find(p => p.slug !== person.slug);
+  const tabs = ['Vše', ...person.categories];
+  const shown = cat === 'Vše' ? person.work : person.work.filter(w => w.cat === cat);
 
   return (
     <div className="panel" role="dialog" aria-modal="true" aria-labelledby="panel-name" key={person.slug}>
@@ -63,10 +69,28 @@ export default function PersonPanel() {
           <h3 className="panel__work-title" id="panel-work">
             Portfolio<span className="red">.</span>
           </h3>
-          <ul className="panel__grid">
-            {person.work.map((w, i) => (
+          <div className="panel__tabs" role="tablist" aria-label="Kategorie portfolia">
+            {tabs.map(t => (
+              <button
+                key={t}
+                type="button"
+                role="tab"
+                aria-selected={cat === t}
+                className={`panel__tab${cat === t ? ' is-active' : ''}`}
+                onClick={() => setCat(t)}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+          <ul className="panel__grid" key={cat}>
+            {shown.map((w, i) => (
               <li key={i}>
-                <Placeholder label={w} ratio="4 / 5" />
+                {w.src ? (
+                  <img className="panel__img" src={w.src} alt={w.alt || w.cat} loading="lazy" />
+                ) : (
+                  <Placeholder label={w.cat} ratio="4 / 5" />
+                )}
               </li>
             ))}
           </ul>
