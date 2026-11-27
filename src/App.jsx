@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import LiquidEther from './components/LiquidEther';
-import Logo from './components/Logo';
-import HeroIntro from './components/HeroIntro';
+import { useCallback, useEffect, useRef, useState } from "react";
+import LiquidEther from "./components/LiquidEther";
+import Logo from "./components/Logo";
+import HeroIntro from "./components/HeroIntro";
+import Nav from "./components/Nav";
 
 const LIQUID_START_MS = 1450; // the moment the dot lands
 
@@ -10,7 +11,7 @@ export default function App() {
   const [run, setRun] = useState(0);
   const [liquidOn, setLiquidOn] = useState(false);
 
-  const play = useCallback(() => setRun(r => r + 1), []);
+  const play = useCallback(() => setRun((r) => r + 1), []);
 
   const heroRef = useRef(null);
 
@@ -28,7 +29,7 @@ export default function App() {
     const MAX_WAIT_MS = 1500;
     let settleTimer = 0;
     let waitStart = 0;
-    let lastSize = '';
+    let lastSize = "";
     const sizeOf = () => `${el.clientWidth}x${el.clientHeight}`;
     const settle = () => {
       const size = sizeOf();
@@ -60,8 +61,8 @@ export default function App() {
 
     // 1) In / out of view
     let io;
-    if ('IntersectionObserver' in window) {
-      io = new IntersectionObserver(entries => {
+    if ("IntersectionObserver" in window) {
+      io = new IntersectionObserver((entries) => {
         if (entries[entries.length - 1].isIntersecting) appear();
         else disappear();
       });
@@ -77,7 +78,7 @@ export default function App() {
     };
 
     // 3) Back button restores the page from cache
-    const onPageShow = e => {
+    const onPageShow = (e) => {
       if (e.persisted) {
         disappear();
         appear();
@@ -88,7 +89,7 @@ export default function App() {
     //    the page was hidden, so treat its return as a fresh open.
     let raf = 0;
     let last = performance.now();
-    const tick = now => {
+    const tick = (now) => {
       if (now - last > 700 && !document.hidden) {
         disappear();
         appear(); // ignored if the intro just started (cooldown)
@@ -98,14 +99,14 @@ export default function App() {
     };
     raf = requestAnimationFrame(tick);
 
-    document.addEventListener('visibilitychange', onVisibility);
-    window.addEventListener('pageshow', onPageShow);
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pageshow", onPageShow);
     return () => {
       io?.disconnect();
       cancelAnimationFrame(raf);
       clearTimeout(settleTimer);
-      document.removeEventListener('visibilitychange', onVisibility);
-      window.removeEventListener('pageshow', onPageShow);
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pageshow", onPageShow);
     };
   }, [play]);
 
@@ -126,35 +127,47 @@ export default function App() {
   }, [run]);
 
   return (
-    <main className="hero" ref={heroRef}>
-      <div className={`hero__bg${liquidOn ? ' hero__bg--on' : ''}`}>
-        {liquidOn && (
-          <LiquidEther
-            colors={['#ef4444', '#ef4444', '#ef4444']}
-            mouseForce={20}
-            cursorSize={100}
-            persistence={0.75}
-            autoDemo={true}
-            autoSpeed={0.5}
-            autoIntensity={2.2}
-          />
-        )}
-      </div>
+    <>
+      <Nav />
+      <main className="hero" id="top" ref={heroRef}>
+        <div className={`hero__bg${liquidOn ? " hero__bg--on" : ""}`}>
+          {liquidOn && (
+            <LiquidEther
+              colors={["#ef4444", "#ef4444", "#ef4444"]}
+              mouseForce={20}
+              cursorSize={100}
+              persistence={0.75}
+              autoDemo={true}
+              autoSpeed={0.5}
+              autoIntensity={2.2}
+            />
+          )}
+        </div>
 
-      <div className="hero__content">
-        <h1 className="hero__logo">
-          <button type="button" className="hero__replay" onClick={play} aria-label="Přehrát animaci loga">
-            <Logo key={run} animate={run > 0} hidden={run === 0} />
-          </button>
-        </h1>
-        <HeroIntro key={`t${run}`} animate={run > 0} hidden={run === 0} />
-      </div>
+        <div className="hero__content">
+          <h1 className="hero__logo">
+            <button
+              type="button"
+              className="hero__replay"
+              onClick={play}
+              aria-label="Přehrát animaci loga"
+            >
+              <Logo key={run} animate={run > 0} hidden={run === 0} />
+            </button>
+          </h1>
+          <HeroIntro key={`t${run}`} animate={run > 0} hidden={run === 0} />
+        </div>
 
-      <a className="hero__scroll" href="#jak-to-funguje" aria-label="Pokračovat dolů">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 9l6 6 6-6" />
-        </svg>
-      </a>
-    </main>
+        <a
+          className="hero__scroll"
+          href="#jak-to-funguje"
+          aria-label="Pokračovat dolů"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </a>
+      </main>
+    </>
   );
 }
