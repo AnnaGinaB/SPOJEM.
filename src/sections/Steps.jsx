@@ -40,7 +40,6 @@ export default function Steps() {
                 <span className="red">.</span>
               </p>
               <h3 className="step__title">{s.title}</h3>
-              <p className="step__text">{s.text}</p>
             </li>
           ))}
         </ol>

@@ -49,11 +49,6 @@ export default function About() {
               <div className="person__body">
                 <h3 className="person__name">{p.name}</h3>
                 <p className="person__role">{p.role}</p>
-                <ul className="person__does">
-                  {p.does.map(d => (
-                    <li key={d}>{d}</li>
-                  ))}
-                </ul>
               </div>
             </li>
           ))}

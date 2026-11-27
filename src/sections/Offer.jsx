@@ -22,7 +22,6 @@ const PACKAGES = [
       'vše z balíčku Ples foto + video',
       'obsah na sítě i po plese',
     ],
-    note: 'Při 400 hostech vychází na 70 Kč na lístek.',
   },
 ];
 
@@ -50,19 +49,9 @@ export default function Offer() {
                   <li key={it}>{it}</li>
                 ))}
               </ul>
-              {p.note && <p className="package__note">{p.note}</p>}
             </li>
           ))}
         </ul>
-
-        <div className="offer__extra">
-          <p>
-            <strong>Doplňky na míru:</strong> fotokoutek s&nbsp;tiskem, focení zkoušky nástupu, teaser video na lístky.
-          </p>
-          <p>
-            <strong>Platba:</strong> 50&nbsp;% záloha, 50&nbsp;% po plese.
-          </p>
-        </div>
       </div>
     </section>
   );
