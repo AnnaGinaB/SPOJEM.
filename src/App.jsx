@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import LiquidEther from './components/LiquidEther';
 import Logo from './components/Logo';
+import HeroIntro from './components/HeroIntro';
 
 const LIQUID_START_MS = 1450; // the moment the dot lands
 
@@ -140,11 +141,20 @@ export default function App() {
         )}
       </div>
 
-      <h1 className="hero__logo">
-        <button type="button" className="hero__replay" onClick={play} aria-label="Přehrát animaci loga">
-          <Logo key={run} animate={run > 0} hidden={run === 0} />
-        </button>
-      </h1>
+      <div className="hero__content">
+        <h1 className="hero__logo">
+          <button type="button" className="hero__replay" onClick={play} aria-label="Přehrát animaci loga">
+            <Logo key={run} animate={run > 0} hidden={run === 0} />
+          </button>
+        </h1>
+        <HeroIntro key={`t${run}`} animate={run > 0} hidden={run === 0} />
+      </div>
+
+      <a className="hero__scroll" href="#jak-to-funguje" aria-label="Pokračovat dolů">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </a>
     </main>
   );
 }

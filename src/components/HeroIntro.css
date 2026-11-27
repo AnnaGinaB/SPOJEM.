@@ -1,0 +1,122 @@
+.hero-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+.hero-intro__claim {
+  font-size: clamp(1.4rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.hero-intro__claim .red {
+  color: var(--red);
+}
+
+.hero-intro__lead {
+  margin-top: 12px;
+  max-width: 34ch;
+  text-wrap: balance;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.5;
+  color: rgba(245, 245, 244, 0.68);
+}
+
+.hero-intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+.btn--primary {
+  background: var(--red);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: #ff3b47;
+  transform: translateY(-1px);
+}
+
+.btn--ghost {
+  border: 1.5px solid rgba(245, 245, 244, 0.35);
+  color: var(--white);
+}
+
+.btn--ghost:hover {
+  border-color: var(--white);
+  transform: translateY(-1px);
+}
+
+.hero-intro__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  font-size: 0.875rem;
+  color: rgba(245, 245, 244, 0.6);
+}
+
+.hero-intro__pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--red);
+}
+
+/* Appears after the logo's dot lands: gentle rise, one element after another */
+.hero-intro--anim > * {
+  animation: hero-intro-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-intro--anim > :nth-child(1) {
+  animation-delay: 1650ms;
+}
+.hero-intro--anim > :nth-child(2) {
+  animation-delay: 1780ms;
+}
+.hero-intro--anim > :nth-child(3) {
+  animation-delay: 1910ms;
+}
+.hero-intro--anim > :nth-child(4) {
+  animation-delay: 2040ms;
+}
+
+@keyframes hero-intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
