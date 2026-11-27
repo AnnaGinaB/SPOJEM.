@@ -1,0 +1,149 @@
+.agal__hint {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.875rem;
+  color: rgba(245, 245, 244, 0.55);
+}
+
+.agal__item {
+  position: relative;
+  cursor: grab;
+  border-radius: 6px;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition:
+    outline-color 0.15s,
+    opacity 0.15s,
+    transform 0.15s;
+}
+
+.agal__item:active {
+  cursor: grabbing;
+}
+
+.agal__item.is-drag {
+  opacity: 0.4;
+}
+
+.agal__item.is-over {
+  outline-color: var(--red);
+  transform: scale(0.98);
+}
+
+.agal__num {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(11, 12, 14, 0.85);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.agal__bar {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 10px;
+  background: rgba(11, 12, 14, 0.88);
+}
+
+.agal__select {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid rgba(245, 245, 244, 0.18);
+  border-radius: 8px;
+  background: #16171b;
+  color: var(--white);
+  font: inherit;
+  font-size: 0.8125rem;
+}
+
+.agal__btn {
+  flex: none;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid rgba(245, 245, 244, 0.18);
+  border-radius: 8px;
+  background: #16171b;
+  color: var(--white);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.agal__btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.agal__btn--danger {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.agal__add {
+  aspect-ratio: 4 / 5;
+}
+
+.agal__addbox {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 100%;
+  padding: 16px;
+  border: 1.5px dashed rgba(245, 245, 244, 0.25);
+  border-radius: 6px;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.agal__addbox:hover {
+  border-color: var(--red);
+  background: rgba(255, 31, 45, 0.05);
+}
+
+.agal__addbox input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.agal__addbox.is-busy {
+  cursor: progress;
+}
+
+.agal__plus {
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--red);
+}
+
+.agal__addbox small {
+  color: rgba(245, 245, 244, 0.5);
+}
+
+.agal__status {
+  margin-top: 16px;
+  text-align: center;
+  color: #ff6b74;
+}

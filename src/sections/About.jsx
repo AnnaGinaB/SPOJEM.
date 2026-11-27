@@ -1,4 +1,4 @@
-import Placeholder from '../components/Placeholder';
+import EditableImage from '../components/EditableImage';
 import TEAM from './team';
 
 
@@ -36,7 +36,7 @@ export default function About() {
             <li className="person" key={p.slug}>
               <a className="person__link" href={`#${p.slug}`} aria-label={`${p.name} – profil a portfolio`}>
                 <span className="person__media">
-                  <Placeholder label={`Fotka – ${p.name}`} ratio="4 / 5" />
+                  <EditableImage slot={`team-${p.slug}`} label={`Fotka – ${p.name}`} ratio="4 / 5" />
                   <span className="person__open" aria-hidden="true">
                     <svg viewBox="0 0 24 24">
                       <path d="M7 17L17 7M9 7h8v8" />

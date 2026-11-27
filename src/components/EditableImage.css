@@ -1,0 +1,55 @@
+.eimg {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.eimg__img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.eimg__edit {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 2px dashed rgba(255, 31, 45, 0.55);
+  border-radius: 6px;
+  background: rgba(11, 12, 14, 0.15);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.eimg__edit:hover,
+.eimg__edit:focus-visible {
+  background: rgba(11, 12, 14, 0.45);
+  outline: none;
+}
+
+.eimg__pill {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.eimg__error {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(11, 12, 14, 0.9);
+  color: #ff6b74;
+  font-size: 0.8125rem;
+}

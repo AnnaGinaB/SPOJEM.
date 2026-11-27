@@ -1,4 +1,4 @@
-import Placeholder from '../components/Placeholder';
+import EditableImage from '../components/EditableImage';
 import nbsp from '../components/nbsp';
 
 const STEPS = [
@@ -35,7 +35,7 @@ export default function Steps() {
         <ol className="steps">
           {STEPS.map(s => (
             <li className="step" key={s.word}>
-              <Placeholder label={`${s.word} akcí`} ratio="4 / 5" />
+              <EditableImage slot={`steps-${s.word.toLowerCase()}`} label={`${s.word} akcí`} ratio="4 / 5" />
               <p className="step__word">
                 {s.word}
                 <span className="red">.</span>

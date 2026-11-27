@@ -267,3 +267,37 @@
   padding: 24px 0;
   color: rgba(245, 245, 244, 0.5);
 }
+
+.admin-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px 0 10px;
+  border: 1px solid rgba(245, 245, 244, 0.16);
+  border-radius: 999px;
+  color: var(--white);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.admin-back:hover {
+  border-color: var(--white);
+}
+
+.admin-back svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.admin-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+}

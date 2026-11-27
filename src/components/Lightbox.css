@@ -1,0 +1,136 @@
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 4vw, 56px);
+  background: rgba(5, 5, 6, 0.96);
+  touch-action: pan-y;
+  animation: lb-in 0.25s ease both;
+}
+
+.lb__img {
+  max-width: 100%;
+  max-height: calc(100vh - 2 * clamp(16px, 4vw, 56px));
+  max-height: calc(100svh - 2 * clamp(16px, 4vw, 56px));
+  object-fit: contain;
+  border-radius: 4px;
+  user-select: none;
+  animation: lb-img 0.3s ease both;
+}
+
+.lb__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(245, 245, 244, 0.2);
+  border-radius: 50%;
+  background: rgba(11, 12, 14, 0.7);
+  cursor: pointer;
+}
+
+.lb__close span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 2px;
+  margin: -1px 0 0 -9px;
+  border-radius: 2px;
+  background: #fff;
+}
+
+.lb__close span:first-child {
+  transform: rotate(45deg);
+}
+
+.lb__close span:last-child {
+  transform: rotate(-45deg);
+}
+
+.lb__nav {
+  position: absolute;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  margin-top: -26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(245, 245, 244, 0.2);
+  border-radius: 50%;
+  background: rgba(11, 12, 14, 0.7);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.lb__nav:hover,
+.lb__close:hover {
+  border-color: #fff;
+}
+
+.lb__nav svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lb__nav--prev {
+  left: 16px;
+}
+
+.lb__nav--next {
+  right: 16px;
+}
+
+.lb__close:focus-visible,
+.lb__nav:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.lb__count {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.875rem;
+  color: rgba(245, 245, 244, 0.7);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .lb__nav {
+    top: auto;
+    bottom: 12px;
+    margin-top: 0;
+  }
+}
+
+@keyframes lb-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lb-img {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
