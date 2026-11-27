@@ -1,16 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import LiquidEther from './components/LiquidEther';
 import Logo from './components/Logo';
 
 const LIQUID_START_MS = 1450; // the moment the dot lands
-
-function prefersReducedMotion() {
-  try {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  } catch {
-    return false;
-  }
-}
 
 export default function App() {
   // run = which intro is playing (0 = none yet). Clicking the logo replays it.
@@ -19,24 +11,44 @@ export default function App() {
 
   const play = useCallback(() => setRun(r => r + 1), []);
 
-  // Start the intro only once the page is actually on screen.
+  const heroRef = useRef(null);
+
+  // Play the intro every time the page is opened, starting only once the hero is actually on screen
+  // (so it never runs unseen in a background tab or a preview that is still hidden).
   useEffect(() => {
-    if (prefersReducedMotion()) {
-      setLiquidOn(true);
-      return undefined;
-    }
-    if (!document.hidden) {
+    const el = heroRef.current;
+    let played = false;
+    const start = () => {
+      if (played || document.hidden) return;
+      played = true;
       play();
-      return undefined;
+    };
+    let io;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) start();
+      });
+      io.observe(el);
+    } else {
+      start();
     }
     const onVisible = () => {
-      if (!document.hidden) {
-        document.removeEventListener('visibilitychange', onVisible);
-        play();
+      if (!document.hidden && io) {
+        io.disconnect();
+        io.observe(el);
       }
     };
+    // Coming back via the browser's back button restores the page from cache: play again.
+    const onPageShow = e => {
+      if (e.persisted) play();
+    };
     document.addEventListener('visibilitychange', onVisible);
-    return () => document.removeEventListener('visibilitychange', onVisible);
+    window.addEventListener('pageshow', onPageShow);
+    return () => {
+      io?.disconnect();
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('pageshow', onPageShow);
+    };
   }, [play]);
 
   // The liquid wakes up as the dot lands (first intro only; replays keep it running).
@@ -47,7 +59,7 @@ export default function App() {
   }, [run]);
 
   return (
-    <main className="hero">
+    <main className="hero" ref={heroRef}>
       <div className={`hero__bg${liquidOn ? ' hero__bg--on' : ''}`}>
         {liquidOn && (
           <LiquidEther

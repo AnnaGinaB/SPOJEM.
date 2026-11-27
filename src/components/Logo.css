@@ -73,11 +73,3 @@
     transform: scale(1);
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .logo--intro .logo__corner,
-  .logo--intro .logo__white,
-  .logo--intro .logo__dot {
-    animation: none;
-  }
-}
