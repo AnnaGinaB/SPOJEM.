@@ -3,6 +3,7 @@
   width: 100%;
   height: auto;
   color: var(--white, #fff);
+  overflow: visible;
 }
 
 .logo__white {
@@ -11,4 +12,76 @@
 
 .logo__red {
   fill: var(--red, #ff1f2d);
+}
+
+/* ---------- Intro: focus brackets close in, letters settle, the dot lands last ---------- */
+.logo--intro .logo__corner,
+.logo--intro .logo__white,
+.logo--intro .logo__dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.logo--intro .logo__corner {
+  animation-name: logo-focus;
+  animation-duration: 1100ms;
+  animation-delay: 100ms;
+}
+
+.logo--intro .logo__white {
+  animation-name: logo-settle;
+  animation-duration: 800ms;
+  animation-delay: 350ms;
+}
+
+.logo--intro .logo__dot {
+  animation-name: logo-dot;
+  animation-duration: 450ms;
+  animation-delay: 1000ms;
+}
+
+@keyframes logo-focus {
+  from {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * 70px), calc(var(--dy) * 70px));
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes logo-settle {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logo-dot {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo--intro .logo__corner,
+  .logo--intro .logo__white,
+  .logo--intro .logo__dot {
+    animation: none;
+  }
 }

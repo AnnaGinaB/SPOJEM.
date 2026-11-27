@@ -12,13 +12,29 @@ const RED = [
   { d: "M1208.7 214.8A9 9 0 0 1 1217.7 205.8L1263.5 205.8A9 9 0 0 1 1272.5 214.8L1272.5 258.5A9 9 0 0 1 1263.5 267.5L1217.7 267.5A9 9 0 0 1 1208.7 258.5Z" },
 ];
 
-export default function Logo({ className = '' }) {
+// Which way each red part travels in from during the intro (bracket corners, then the dot).
+const ENTER = [
+  { cls: 'logo__corner', dx: -1, dy: -1 },
+  { cls: 'logo__corner', dx: 1, dy: -1 },
+  { cls: 'logo__corner', dx: -1, dy: 1 },
+  { cls: 'logo__corner', dx: 1, dy: 1 },
+  { cls: 'logo__dot', dx: 0, dy: 0 },
+];
+
+export default function Logo({ className = '', animate = false }) {
   return (
-    <svg className={`logo ${className}`} viewBox="55 79 1218 189" role="img" aria-label="SPOJEM.">
+    <svg
+      className={`logo${animate ? ' logo--intro' : ''} ${className}`}
+      viewBox="55 79 1218 189"
+      role="img"
+      aria-label="SPOJEM."
+    >
       <path className="logo__white" fillRule="evenodd" d={WHITE} />
       <g className="logo__red">
         {RED.map((p, i) => (
-          <path key={i} d={p.d} transform={p.transform} />
+          <g key={i} className={ENTER[i].cls} style={{ '--dx': ENTER[i].dx, '--dy': ENTER[i].dy }}>
+            <path d={p.d} transform={p.transform} />
+          </g>
         ))}
       </g>
     </svg>

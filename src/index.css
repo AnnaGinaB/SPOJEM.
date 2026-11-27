@@ -43,3 +43,17 @@ body {
   z-index: 1;
   width: min(88vw, 1000px);
 }
+
+/* The liquid wakes up as the logo's dot lands */
+.hero__bg--intro {
+  animation: hero-liquid-in 1600ms ease-out 1200ms both;
+}
+
+@keyframes hero-liquid-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
