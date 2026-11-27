@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { supabase, fetchSiteImages, setSiteImage } from '../lib/supabase';
+import { supabase, fetchSiteImages, setSiteImage, setSiteImageCrop } from '../lib/supabase';
 
 const Ctx = createContext({
   session: null,
@@ -7,6 +7,7 @@ const Ctx = createContext({
   editing: false,
   images: {},
   replaceImage: async () => {},
+  cropImage: async () => {},
   startEditing: () => {},
   stopEditing: () => {},
 });
@@ -67,9 +68,23 @@ export function AdminProvider({ children }) {
     [images],
   );
 
+  const cropImage = useCallback(async (slot, crop) => {
+    await setSiteImageCrop(slot, crop);
+    setImages(prev => ({ ...prev, [slot]: { ...prev[slot], crop } }));
+  }, []);
+
   return (
     <Ctx.Provider
-      value={{ session, isAdmin: !!session && editing, editing, images, replaceImage, startEditing, stopEditing }}
+      value={{
+        session,
+        isAdmin: !!session && editing,
+        editing,
+        images,
+        replaceImage,
+        cropImage,
+        startEditing,
+        stopEditing,
+      }}
     >
       {children}
     </Ctx.Provider>

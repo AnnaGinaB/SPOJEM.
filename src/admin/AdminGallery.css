@@ -147,3 +147,28 @@
   text-align: center;
   color: #ff6b74;
 }
+
+.agal__frame {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.agal__cropbtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid rgba(245, 245, 244, 0.25);
+  border-radius: 999px;
+  background: rgba(11, 12, 14, 0.85);
+  color: var(--white);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.agal__cropbtn:hover {
+  border-color: var(--white);
+}

@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react';
-import { addPortfolioItem, deletePortfolioItem, saveOrder, setCategory } from '../lib/supabase';
+import { addPortfolioItem, deletePortfolioItem, saveOrder, setCategory, setItemCrop } from '../lib/supabase';
+import { cropStyle } from '../lib/crop';
+import CropEditor from './CropEditor';
 import './AdminGallery.css';
 
 // The same grid visitors see, but editable: drag to reorder, pick a category, delete, add.
@@ -8,6 +10,7 @@ export default function AdminGallery({ person, items, setItems, cat }) {
   const [dragId, setDragId] = useState(null);
   const [overId, setOverId] = useState(null);
   const [confirmId, setConfirmId] = useState(null);
+  const [cropItem, setCropItem] = useState(null);
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
   const inputRef = useRef(null);
@@ -132,9 +135,21 @@ export default function AdminGallery({ person, items, setItems, cat }) {
               setOverId(null);
             }}
           >
-            <img className="panel__img" src={item.src} alt={item.alt} loading="lazy" draggable={false} />
+            <div className="agal__frame">
+              <img
+                className="panel__img"
+                src={item.src}
+                alt={item.alt}
+                loading="lazy"
+                draggable={false}
+                style={cropStyle(item.crop)}
+              />
+            </div>
 
             <span className="agal__num">{idx + 1}</span>
+            <button type="button" className="agal__cropbtn" onClick={() => setCropItem(item)}>
+              Výřez
+            </button>
 
             <div className="agal__bar">
               <select
@@ -208,6 +223,17 @@ export default function AdminGallery({ person, items, setItems, cat }) {
           </label>
         </li>
       </ul>
+      {cropItem && (
+        <CropEditor
+          src={cropItem.src}
+          initial={cropItem.crop}
+          onSave={async crop => {
+            await setItemCrop(cropItem.id, crop);
+            setItems(items.map(i => (i.id === cropItem.id ? { ...i, crop } : i)));
+          }}
+          onClose={() => setCropItem(null)}
+        />
+      )}
       {!busy && status && (
         <p className="agal__status" role="status">
           {status}

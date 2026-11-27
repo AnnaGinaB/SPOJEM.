@@ -6,6 +6,7 @@ import EditableImage from '../components/EditableImage';
 import Placeholder from '../components/Placeholder';
 import Lightbox from '../components/Lightbox';
 import AdminGallery from '../admin/AdminGallery';
+import { cropStyle } from '../lib/crop';
 import './PersonPanel.css';
 
 const bySlug = slug => TEAM.find(p => p.slug === slug);
@@ -132,7 +133,13 @@ export default function PersonPanel() {
                       onClick={() => setLight(photos.indexOf(w))}
                       aria-label="Zobrazit fotku na celou obrazovku"
                     >
-                      <img className="panel__img" src={w.src} alt={w.alt || w.cat} loading="lazy" />
+                      <img
+                        className="panel__img"
+                        src={w.src}
+                        alt={w.alt || w.cat}
+                        loading="lazy"
+                        style={cropStyle(w.crop)}
+                      />
                     </button>
                   ) : (
                     <Placeholder label={w.cat} ratio="4 / 5" />
