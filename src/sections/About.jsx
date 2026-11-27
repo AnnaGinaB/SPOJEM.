@@ -1,17 +1,6 @@
 import Placeholder from '../components/Placeholder';
+import TEAM from './team';
 
-const TEAM = [
-  {
-    name: 'Gina',
-    role: 'Foto & sítě',
-    does: ['focení akcí', 'Instagram a obsah na sítě', 'branding a vizuál', 'komunikace s klienty'],
-  },
-  {
-    name: 'Tadeáš',
-    role: 'Video & střih',
-    does: ['natáčení akcí', 'střih reels a aftermovie', 'technika', 'web'],
-  },
-];
 
 const PILLARS = [
   {
@@ -44,12 +33,21 @@ export default function About() {
 
         <ul className="team">
           {TEAM.map(p => (
-            <li className="person" key={p.name}>
-              <Placeholder label={`Fotka – ${p.name}`} ratio="4 / 5" />
-              <div className="person__body">
-                <h3 className="person__name">{p.name}</h3>
-                <p className="person__role">{p.role}</p>
-              </div>
+            <li className="person" key={p.slug}>
+              <a className="person__link" href={`#${p.slug}`} aria-label={`${p.name} – profil a portfolio`}>
+                <span className="person__media">
+                  <Placeholder label={`Fotka – ${p.name}`} ratio="4 / 5" />
+                  <span className="person__open" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M7 17L17 7M9 7h8v8" />
+                    </svg>
+                  </span>
+                </span>
+                <span className="person__body">
+                  <span className="person__name">{p.name}</span>
+                  <span className="person__role">{p.role}</span>
+                </span>
+              </a>
             </li>
           ))}
         </ul>
