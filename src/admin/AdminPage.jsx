@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import TEAM from '../sections/team';
+import { useAdmin } from './AdminContext';
 import './AdminPage.css';
 
 function Login() {
@@ -150,22 +151,24 @@ function SetPassword({ onDone }) {
 }
 
 function SignedIn({ session }) {
+  const { startEditing } = useAdmin();
   return (
     <div className="admin-card admin-login">
       <h1 className="admin-title">
         Ahoj<span className="red">.</span>
       </h1>
       <p>
-        Jsi přihlášená jako <strong>{session.user.email}</strong>. Na webu teď můžeš kliknout na jakoukoli fotku a
-        vyměnit ji, a v portfoliu fotky přidávat, mazat a přetahovat.
+        Jsi přihlášená jako <strong>{session.user.email}</strong>. V režimu úprav můžeš na webu kliknout na
+        jakoukoli fotku a vyměnit ji, a v portfoliu fotky přidávat, mazat a přetahovat. Návštěvníci úpravy nikdy
+        nevidí.
       </p>
-      <a className="admin-btn" href="#top">
+      <a className="admin-btn" href="#top" onClick={startEditing}>
         Upravovat web
       </a>
       <div className="admin-links">
         {TEAM.map(t => (
-          <a key={t.slug} className="admin-link" href={`#${t.slug}`}>
-            Portfolio – {t.name}
+          <a key={t.slug} className="admin-link" href={`#${t.slug}`} onClick={startEditing}>
+            Upravit portfolio – {t.name}
           </a>
         ))}
         <button type="button" className="admin-link" onClick={() => supabase.auth.signOut()}>
@@ -197,7 +200,7 @@ export default function AdminPage() {
 
   return (
     <main className="admin">
-      <a className="admin-back" href="#top">
+      <a className="admin-back" href="#top" onClick={() => {}}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M15 5l-7 7 7 7" />
         </svg>

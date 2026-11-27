@@ -52,3 +52,14 @@
   background: rgba(245, 245, 244, 0.08);
   color: var(--white);
 }
+
+.abar__link--strong {
+  background: var(--white);
+  color: var(--black);
+  font-weight: 600;
+}
+
+.abar__link--strong:hover {
+  background: #fff;
+  color: var(--black);
+}

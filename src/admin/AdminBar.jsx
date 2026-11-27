@@ -5,7 +5,7 @@ import './AdminBar.css';
 
 // Small floating bar shown to a signed-in admin while browsing the website.
 export default function AdminBar() {
-  const { isAdmin, session } = useAdmin();
+  const { isAdmin, session, stopEditing } = useAdmin();
   if (!isAdmin) return null;
   return (
     <div className="abar" role="region" aria-label="Admin">
@@ -18,6 +18,9 @@ export default function AdminBar() {
           Portfolio – {t.name}
         </a>
       ))}
+      <button type="button" className="abar__link abar__link--strong" onClick={stopEditing}>
+        Ukončit úpravy
+      </button>
       <button
         type="button"
         className="abar__link"
