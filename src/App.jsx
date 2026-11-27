@@ -4,6 +4,11 @@ import Logo from "./components/Logo";
 import HeroIntro from "./components/HeroIntro";
 import Nav from "./components/Nav";
 import Marquee from "./components/Marquee";
+import Steps from "./sections/Steps";
+import Portfolio from "./sections/Portfolio";
+import About from "./sections/About";
+import Offer from "./sections/Offer";
+import "./sections/sections.css";
 
 const LIQUID_START_MS = 1450; // the moment the dot lands
 
@@ -172,6 +177,10 @@ export default function App() {
         </main>
         <Marquee />
       </div>
+      <Steps />
+      <Portfolio />
+      <About />
+      <Offer />
     </>
   );
 }
