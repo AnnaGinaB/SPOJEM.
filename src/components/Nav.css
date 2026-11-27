@@ -8,9 +8,9 @@
 .nav__inner {
   position: relative;
   z-index: 2;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 24px;
   max-width: 1240px;
   height: 72px;
@@ -39,6 +39,7 @@
 .nav__brand {
   display: block;
   width: 124px;
+  justify-self: center;
   opacity: 0;
   transform: translateY(-4px);
   pointer-events: none;
@@ -67,6 +68,28 @@
   display: flex;
   align-items: center;
   gap: clamp(20px, 2.6vw, 36px);
+}
+
+.nav__links--left {
+  justify-content: flex-start;
+}
+
+.nav__links--right {
+  justify-content: flex-end;
+}
+
+/* "Pojďme to spojit." – the one link that stands out */
+.nav__links a.nav__cta {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.nav__cta .red {
+  color: var(--red);
+}
+
+.nav__links a.nav__cta::after {
+  display: none;
 }
 
 .nav__links a {
@@ -191,10 +214,16 @@
 
   .nav__toggle {
     display: block;
+    justify-self: end;
   }
 
   .nav__inner {
     height: 64px;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .nav__brand {
+    justify-self: start;
   }
 
   .nav__brand {

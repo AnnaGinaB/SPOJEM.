@@ -2,13 +2,18 @@ import { useEffect, useState } from 'react';
 import Logo from './Logo';
 import './Nav.css';
 
-const LINKS = [
-  { href: '#jak-to-funguje', label: 'Jak to funguje' },
-  { href: '#portfolio', label: 'Portfolio' },
-  { href: '#balicky', label: 'Balíčky' },
-  { href: '#o-nas', label: 'O nás' },
+const LEFT = [
   { href: '#kontakt', label: 'Kontakt' },
+  { href: '#kontakt', label: 'Pojďme to spojit', dot: true },
 ];
+
+const RIGHT = [
+  { href: '#o-nas', label: 'O nás' },
+  { href: '#nabidka', label: 'Nabídka' },
+  { href: '#portfolio', label: 'Portfolio' },
+];
+
+const ALL = [...RIGHT, ...LEFT];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -43,13 +48,22 @@ export default function Nav() {
   return (
     <header className={`nav${scrolled ? ' nav--scrolled' : ''}${open ? ' nav--open' : ''}`}>
       <div className="nav__inner">
+        <nav className="nav__links nav__links--left" aria-label="Kontakt">
+          {LEFT.map(l => (
+            <a key={l.label} href={l.href} className={l.dot ? 'nav__cta' : undefined}>
+              {l.label}
+              {l.dot && <span className="red">.</span>}
+            </a>
+          ))}
+        </nav>
+
         <a className="nav__brand" href="#top" aria-label="SPOJEM. – zpět nahoru" onClick={close}>
           <Logo />
         </a>
 
-        <nav className="nav__links" aria-label="Hlavní menu">
-          {LINKS.map(l => (
-            <a key={l.href} href={l.href}>
+        <nav className="nav__links nav__links--right" aria-label="Hlavní menu">
+          {RIGHT.map(l => (
+            <a key={l.label} href={l.href}>
               {l.label}
             </a>
           ))}
@@ -70,8 +84,8 @@ export default function Nav() {
 
       <div id="nav-menu" className="nav__menu" hidden={!open}>
         <nav aria-label="Menu">
-          {LINKS.map(l => (
-            <a key={l.href} href={l.href} onClick={close}>
+          {ALL.map(l => (
+            <a key={l.label} href={l.href} onClick={close}>
               {l.label}
               <span className="red">.</span>
             </a>
