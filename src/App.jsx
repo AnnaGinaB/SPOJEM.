@@ -13,40 +13,75 @@ export default function App() {
 
   const heroRef = useRef(null);
 
-  // Play the intro every time the page is opened, starting only once the hero is actually on screen
-  // (so it never runs unseen in a background tab or a preview that is still hidden).
+  // Play the intro every time the page comes into view: first open, reload, back button,
+  // and when a viewer re-shows a page it had only hidden (it may keep the page alive instead of reloading).
   useEffect(() => {
     const el = heroRef.current;
-    let played = false;
-    const start = () => {
-      if (played || document.hidden) return;
-      played = true;
+    let shown = false; // is the hero currently on screen?
+
+    const appear = () => {
+      if (shown) return;
+      shown = true;
       play();
     };
+    const disappear = () => {
+      shown = false;
+    };
+
+    // 1) In / out of view (v2 also notices a page hidden by opacity or covered by something else)
     let io;
     if ('IntersectionObserver' in window) {
-      io = new IntersectionObserver(entries => {
-        if (entries.some(e => e.isIntersecting)) start();
-      });
+      const v2 = { trackVisibility: true, delay: 100 };
+      const cb = entries => {
+        const e = entries[entries.length - 1];
+        const visible = e.isIntersecting && (e.isVisible === undefined || e.isVisible);
+        if (visible) appear();
+        else disappear();
+      };
+      try {
+        io = new IntersectionObserver(cb, v2);
+      } catch {
+        io = new IntersectionObserver(cb);
+      }
       io.observe(el);
     } else {
-      start();
+      appear();
     }
-    const onVisible = () => {
-      if (!document.hidden && io) {
-        io.disconnect();
-        io.observe(el);
+
+    // 2) Browser tab hidden / shown
+    const onVisibility = () => {
+      if (document.hidden) disappear();
+      else if (!io) appear();
+    };
+
+    // 3) Back button restores the page from cache
+    const onPageShow = e => {
+      if (e.persisted) {
+        disappear();
+        appear();
       }
     };
-    // Coming back via the browser's back button restores the page from cache: play again.
-    const onPageShow = e => {
-      if (e.persisted) play();
+
+    // 4) The browser stops drawing a page nobody can see. A long pause between frames means
+    //    the page was hidden, so treat its return as a fresh open.
+    let raf = 0;
+    let last = performance.now();
+    const tick = now => {
+      if (now - last > 700 && !document.hidden) {
+        disappear();
+        appear();
+      }
+      last = now;
+      raf = requestAnimationFrame(tick);
     };
-    document.addEventListener('visibilitychange', onVisible);
+    raf = requestAnimationFrame(tick);
+
+    document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('pageshow', onPageShow);
     return () => {
       io?.disconnect();
-      document.removeEventListener('visibilitychange', onVisible);
+      cancelAnimationFrame(raf);
+      document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('pageshow', onPageShow);
     };
   }, [play]);
