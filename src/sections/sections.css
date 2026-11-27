@@ -399,3 +399,130 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------- Centred layout ---------- */
+.section__head {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.section__lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.note {
+  text-align: center;
+}
+
+/* Před. Během. Po. */
+.step {
+  text-align: center;
+}
+
+.step__text {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Portfolio: type above the name, centred */
+.work__meta {
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+/* O nás: team centred, lists centred without bullets */
+.team {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.person__body {
+  text-align: center;
+}
+
+.person__does li::before {
+  display: none;
+}
+
+/* Tiimi block: intro on top, the three pillars side by side */
+.tiimi {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
+}
+
+.tiimi__intro p {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 56ch;
+}
+
+.pillars {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  width: 100%;
+}
+
+.pillar,
+.pillar:first-child {
+  display: block;
+  padding: 28px 0 0;
+  border-bottom: 0;
+  border-top: 1px solid rgba(245, 245, 244, 0.08);
+}
+
+.pillar__num {
+  display: block;
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+.pillar__text {
+  max-width: 34ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Nabídka */
+.package {
+  text-align: center;
+}
+
+.package__tag {
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.package__items li {
+  padding-left: 0;
+}
+
+.package__items {
+  gap: 14px;
+}
+
+.package__items li::before {
+  display: none;
+}
+
+.packages {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.offer__extra {
+  justify-content: center;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .pillars {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+  }
+}
