@@ -2,18 +2,18 @@ import { useEffect, useState } from 'react';
 import Logo from './Logo';
 import './Nav.css';
 
-const LEFT = [
+const RIGHT = [
   { href: '#kontakt', label: 'Kontakt' },
   { href: '#kontakt', label: 'Pojďme to spojit', dot: true },
 ];
 
-const RIGHT = [
+const LEFT = [
   { href: '#o-nas', label: 'O nás' },
   { href: '#nabidka', label: 'Nabídka' },
   { href: '#portfolio', label: 'Portfolio' },
 ];
 
-const ALL = [...RIGHT, ...LEFT];
+const ALL = [...LEFT, ...RIGHT];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -48,11 +48,10 @@ export default function Nav() {
   return (
     <header className={`nav${scrolled ? ' nav--scrolled' : ''}${open ? ' nav--open' : ''}`}>
       <div className="nav__inner">
-        <nav className="nav__links nav__links--left" aria-label="Kontakt">
+        <nav className="nav__links nav__links--left" aria-label="Hlavní menu">
           {LEFT.map(l => (
-            <a key={l.label} href={l.href} className={l.dot ? 'nav__cta' : undefined}>
+            <a key={l.label} href={l.href}>
               {l.label}
-              {l.dot && <span className="red">.</span>}
             </a>
           ))}
         </nav>
@@ -61,10 +60,11 @@ export default function Nav() {
           <Logo />
         </a>
 
-        <nav className="nav__links nav__links--right" aria-label="Hlavní menu">
+        <nav className="nav__links nav__links--right" aria-label="Kontakt">
           {RIGHT.map(l => (
-            <a key={l.label} href={l.href}>
+            <a key={l.label} href={l.href} className={l.dot ? 'nav__cta' : undefined}>
               {l.label}
+              {l.dot && <span className="red">.</span>}
             </a>
           ))}
         </nav>
