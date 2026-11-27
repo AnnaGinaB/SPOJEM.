@@ -571,3 +571,11 @@
 .package--featured .package__face {
   border-color: #1d1215;
 }
+
+/* What the package covers: just the event, or before + during + after */
+.package__scope {
+  margin-bottom: 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--red);
+}

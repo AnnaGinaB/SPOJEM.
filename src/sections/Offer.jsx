@@ -1,35 +1,49 @@
+import nbsp from '../components/nbsp';
+
 const PACKAGES = [
   {
     name: 'Ples foto',
+    scope: 'Jen ples',
     who: ['Gina'],
     price: '7 900 Kč',
     items: [
       'celý večer: nástup, předtančení, šerpování, půlnoční',
-      '300+ upravených fotek',
-      '30 fotek do druhého dne',
+      '200 upravených fotek do 7 dní',
+      'prvních 20 fotek do druhého dne',
     ],
   },
   {
     name: 'Ples video',
+    scope: 'Jen ples',
     who: ['Tadeáš'],
     price: '12 900 Kč',
-    items: ['celý večer: nástup, předtančení, šerpování, půlnoční', 'aftermovie 2–3 minuty', '3 reels na sítě'],
+    items: [
+      'celý večer: nástup, předtančení, šerpování, půlnoční',
+      'aftermovie 2–3 minuty do 7 dní',
+      '3 reels na sítě do 7 dní',
+    ],
   },
   {
     name: 'Ples foto + video',
+    scope: 'Jen ples',
     who: ['Gina', 'Tadeáš'],
     price: '17 900 Kč',
     featured: true,
-    items: ['vše z balíčku Ples foto', 'aftermovie 2–3 minuty', '3 reels na sítě'],
+    items: [
+      'celý večer: fotky i video',
+      '200 fotek do 7 dní, prvních 20 do druhého dne',
+      'aftermovie 2–3 minuty a 3 reels do 7 dní',
+    ],
   },
   {
     name: 'Celý maturák',
+    scope: 'Před · Během · Po',
     who: ['Gina', 'Tadeáš'],
     price: '27 900 Kč',
     items: [
-      'promo 3–4 týdny před plesem: 6 postů a reels, odpočet, posty pro sponzory',
-      'vše z balíčku Ples foto\u00a0+\u00a0video',
-      'obsah na sítě i po plese',
+      'před: 3–4 týdny promo, 6 postů a reels, odpočet, posty pro sponzory',
+      'během: vše z balíčku Ples\u00a0foto\u00a0+\u00a0video',
+      'po: obsah na sítě i po plese',
     ],
   },
 ];
@@ -51,6 +65,7 @@ export default function Offer() {
           {PACKAGES.map(p => (
             <li className={`package${p.featured ? ' package--featured' : ''}`} key={p.name}>
               {p.featured && <span className="package__tag">Doporučujeme</span>}
+              <p className="package__scope">{p.scope}</p>
               <h3 className="package__name">{p.name}</h3>
               <p className="package__who">
                 <span className="package__faces" aria-hidden="true">
@@ -65,7 +80,7 @@ export default function Offer() {
               <p className="package__price">{p.price}</p>
               <ul className="package__items">
                 {p.items.map(it => (
-                  <li key={it}>{it}</li>
+                  <li key={it}>{nbsp(it)}</li>
                 ))}
               </ul>
             </li>

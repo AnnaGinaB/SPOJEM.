@@ -1,4 +1,5 @@
 import Placeholder from '../components/Placeholder';
+import nbsp from '../components/nbsp';
 
 const STEPS = [
   {
@@ -13,8 +14,8 @@ const STEPS = [
   },
   {
     word: 'Po',
-    title: 'Obsah máš druhý den v mobilu',
-    text: '30 fotek do druhého dne, reels a aftermovie do 5 dní, kompletní galerie do týdne.',
+    title: 'Prvních 20 fotek máš druhý den',
+    text: 'Prvních 20 fotek do druhého dne, 200 fotek, reels a aftermovie do 7 dní.',
   },
 ];
 
@@ -39,7 +40,7 @@ export default function Steps() {
                 {s.word}
                 <span className="red">.</span>
               </p>
-              <h3 className="step__title">{s.title}</h3>
+              <h3 className="step__title">{nbsp(s.title)}</h3>
             </li>
           ))}
         </ol>
