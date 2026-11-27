@@ -1,4 +1,5 @@
 :root {
+  --nav-h: 72px;
   --black: #0b0c0e;
   --white: #f5f5f4;
   --red: #ff1f2d;
@@ -52,6 +53,8 @@ body {
 
 .hero__content {
   position: relative;
+  /* centre in the space below the top bar */
+  margin-top: var(--nav-h);
   z-index: 1;
   display: flex;
   flex-direction: column;
@@ -126,4 +129,10 @@ body {
   outline: 2px solid var(--red);
   outline-offset: 12px;
   border-radius: 4px;
+}
+
+@media (max-width: 820px) {
+  :root {
+    --nav-h: 64px;
+  }
 }
