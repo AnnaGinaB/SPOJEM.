@@ -1,0 +1,14 @@
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--white, #fff);
+}
+
+.logo__white {
+  fill: currentColor;
+}
+
+.logo__red {
+  fill: var(--red, #ff1f2d);
+}
