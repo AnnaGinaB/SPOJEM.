@@ -9,6 +9,11 @@ const PACKAGES = [
     ],
   },
   {
+    name: 'Ples video',
+    price: '12 900 Kč',
+    items: ['celý večer: nástup, předtančení, šerpování, půlnoční', 'aftermovie 2–3 minuty', '3 reels na sítě'],
+  },
+  {
     name: 'Ples foto + video',
     price: '17 900 Kč',
     featured: true,
@@ -19,7 +24,7 @@ const PACKAGES = [
     price: '27 900 Kč',
     items: [
       'promo 3–4 týdny před plesem: 6 postů a reels, odpočet, posty pro sponzory',
-      'vše z balíčku Ples foto + video',
+      'vše z balíčku Ples foto\u00a0+\u00a0video',
       'obsah na sítě i po plese',
     ],
   },
