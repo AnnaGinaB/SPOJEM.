@@ -47,8 +47,16 @@ function Login() {
     e.preventDefault();
     setBusy(true);
     setError('');
-    const { error: err } = await supabase.auth.signInWithPassword({ email, password });
-    if (err) setError('Špatný e-mail nebo heslo.');
+    let err;
+    try {
+      ({ error: err } = await supabase.auth.signInWithPassword({ email, password }));
+    } catch (e) {
+      err = { status: 0, message: e.message };
+    }
+    if (err) {
+      const offline = err.status === 0 || /fetch|network/i.test(err.message || '');
+      setError(offline ? 'Nepodařilo se spojit s databází. Zkus to znovu za chvíli.' : 'Špatný e-mail nebo heslo.');
+    }
     setBusy(false);
   };
 

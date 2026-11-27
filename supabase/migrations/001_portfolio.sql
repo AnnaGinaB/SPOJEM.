@@ -1,7 +1,7 @@
--- SPOJEM. portfolio: photos in Storage bucket "portfolio", one row per photo in portfolio_items.
--- Anyone can view; only signed-in admins (accounts you create in Supabase → Authentication) can add or remove.
+-- SPOJEM. portfolio: photo files in Storage bucket "portfolio", one row per photo in portfolio_items.
+-- Anyone can view. Only admins (e-mails listed in public.admins, signed in) can add, edit or remove.
 
-create table if not exists public.portfolio_items (
+create table public.portfolio_items (
   id uuid primary key default gen_random_uuid(),
   person text not null check (person in ('gina', 'tadeas')),
   category text not null,
@@ -10,39 +10,52 @@ create table if not exists public.portfolio_items (
   created_at timestamptz not null default now()
 );
 
-create index if not exists portfolio_items_person_idx on public.portfolio_items (person, created_at desc);
+create index portfolio_items_person_idx on public.portfolio_items (person, created_at desc);
 
 alter table public.portfolio_items enable row level security;
 
-drop policy if exists "Portfolio is public" on public.portfolio_items;
+-- Admin allowlist. Intentionally has no RLS policies: only private.is_admin() reads it.
+create table public.admins (
+  email text primary key
+);
+alter table public.admins enable row level security;
+
+create schema if not exists private;
+grant usage on schema private to authenticated;
+
+create function private.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.admins a
+    where lower(a.email) = lower(auth.jwt() ->> 'email')
+  );
+$$;
+revoke execute on function private.is_admin() from public, anon;
+grant execute on function private.is_admin() to authenticated;
+
 create policy "Portfolio is public" on public.portfolio_items
   for select using (true);
-
-drop policy if exists "Admins add photos" on public.portfolio_items;
 create policy "Admins add photos" on public.portfolio_items
-  for insert to authenticated with check (true);
-
-drop policy if exists "Admins edit photos" on public.portfolio_items;
+  for insert to authenticated with check (private.is_admin());
 create policy "Admins edit photos" on public.portfolio_items
-  for update to authenticated using (true) with check (true);
-
-drop policy if exists "Admins remove photos" on public.portfolio_items;
+  for update to authenticated using (private.is_admin()) with check (private.is_admin());
 create policy "Admins remove photos" on public.portfolio_items
-  for delete to authenticated using (true);
+  for delete to authenticated using (private.is_admin());
 
 -- Public bucket for the photo files
-insert into storage.buckets (id, name, public)
-values ('portfolio', 'portfolio', true)
-on conflict (id) do update set public = true;
+insert into storage.buckets (id, name, public) values ('portfolio', 'portfolio', true);
 
-drop policy if exists "Portfolio files are public" on storage.objects;
 create policy "Portfolio files are public" on storage.objects
   for select using (bucket_id = 'portfolio');
-
-drop policy if exists "Admins upload files" on storage.objects;
 create policy "Admins upload files" on storage.objects
-  for insert to authenticated with check (bucket_id = 'portfolio');
-
-drop policy if exists "Admins delete files" on storage.objects;
+  for insert to authenticated with check (bucket_id = 'portfolio' and private.is_admin());
 create policy "Admins delete files" on storage.objects
-  for delete to authenticated using (bucket_id = 'portfolio');
+  for delete to authenticated using (bucket_id = 'portfolio' and private.is_admin());
+
+-- Add admins (after creating their accounts in Authentication → Users):
+-- insert into public.admins (email) values ('gina@example.com'), ('tadeas@example.com');

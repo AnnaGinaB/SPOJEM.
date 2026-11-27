@@ -12,12 +12,16 @@ npm run dev
 
 ## Supabase (jednorázové nastavení)
 
-1. Založ projekt na [supabase.com](https://supabase.com).
-2. **SQL Editor** → vlož obsah `supabase/migrations/001_portfolio.sql` → Run.
-   Vytvoří tabulku `portfolio_items` a veřejné úložiště `portfolio`. Prohlížet může každý, nahrávat a mazat jen přihlášení admini.
-3. **Authentication → Users → Add user**: přidej účty pro Ginu a Tadeáše (e-mail + heslo).
-4. **Authentication → Sign In / Providers**: vypni „Allow new users to sign up“, ať si účet nemůže založit nikdo cizí.
-5. **Project Settings → API**: zkopíruj `Project URL` a `anon public` klíč do `.env` (a na hosting, viz níže).
+Projekt **spojem-web** (Frankfurt) už je založený a databáze nastavená podle `supabase/migrations/001_portfolio.sql`:
+tabulka `portfolio_items`, veřejné úložiště `portfolio` a seznam adminů `admins`.
+Prohlížet může každý, nahrávat a mazat jen přihlášení lidé, jejichž e-mail je v tabulce `admins`.
+
+Přidání admina:
+1. **Authentication → Users → Add user → Create new user**: e-mail + heslo, zaškrtni „Auto Confirm User“.
+2. **SQL Editor**: `insert into public.admins (email) values ('jejich@email.cz');`
+3. Doporučeno: **Authentication → Sign In / Providers** → vypni „Allow new users to sign up“.
+
+Klíče pro web (Project Settings → API): `Project URL` a publishable klíč. Jsou veřejné, bezpečnost hlídají pravidla v databázi.
 
 ## Nasazení (Vercel)
 
