@@ -21,16 +21,40 @@ export default function App() {
     let lastPlay = -Infinity;
     const COOLDOWN_MS = 2500; // never start twice in a row for one opening
 
+    // Wait until the page has stopped changing size (a viewer panel may still be sliding open),
+    // so the logo never visibly grows; then fly it in.
+    const SETTLE_MS = 250;
+    const MAX_WAIT_MS = 1500;
+    let settleTimer = 0;
+    let waitStart = 0;
+    let lastSize = '';
+    const sizeOf = () => `${el.clientWidth}x${el.clientHeight}`;
+    const settle = () => {
+      const size = sizeOf();
+      const waited = performance.now() - waitStart;
+      if (size === lastSize || waited > MAX_WAIT_MS) {
+        if (!shown) return;
+        lastPlay = performance.now();
+        play();
+        return;
+      }
+      lastSize = size;
+      settleTimer = setTimeout(settle, SETTLE_MS);
+    };
+
     const appear = () => {
       if (shown) return;
       shown = true;
-      const now = performance.now();
-      if (now - lastPlay < COOLDOWN_MS) return;
-      lastPlay = now;
-      play();
+      if (performance.now() - lastPlay < COOLDOWN_MS) return;
+      setRun(0); // hide the logo while waiting
+      clearTimeout(settleTimer);
+      waitStart = performance.now();
+      lastSize = sizeOf();
+      settleTimer = setTimeout(settle, SETTLE_MS);
     };
     const disappear = () => {
       shown = false;
+      clearTimeout(settleTimer);
     };
 
     // 1) In / out of view (v2 also notices a page hidden by opacity or covered by something else)
@@ -86,6 +110,7 @@ export default function App() {
     return () => {
       io?.disconnect();
       cancelAnimationFrame(raf);
+      clearTimeout(settleTimer);
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('pageshow', onPageShow);
     };
@@ -116,7 +141,7 @@ export default function App() {
 
       <h1 className="hero__logo">
         <button type="button" className="hero__replay" onClick={play} aria-label="Přehrát animaci loga">
-          <Logo key={run} animate={run > 0} hidden={run === 0 && !liquidOn} />
+          <Logo key={run} animate={run > 0} hidden={run === 0} />
         </button>
       </h1>
     </main>
