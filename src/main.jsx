@@ -4,11 +4,14 @@ import './index.css'
 import App from './App.jsx'
 import AdminPage from './admin/AdminPage.jsx'
 
-// #admin opens the admin; everything else is the website.
+// #admin (or a password-reset link, ?reset=1) opens the admin; everything else is the website.
+const isAdminUrl = () =>
+  window.location.hash === '#admin' || new URLSearchParams(window.location.search).has('reset')
+
 function Root() {
-  const [admin, setAdmin] = useState(window.location.hash === '#admin')
+  const [admin, setAdmin] = useState(isAdminUrl)
   useEffect(() => {
-    const onHash = () => setAdmin(window.location.hash === '#admin')
+    const onHash = () => setAdmin(isAdminUrl())
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])

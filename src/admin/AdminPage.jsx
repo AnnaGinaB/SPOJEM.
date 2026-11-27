@@ -42,6 +42,59 @@ function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [forgot, setForgot] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  const sendReset = async e => {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    const { error: err } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}${window.location.pathname}?reset=1`,
+    });
+    setBusy(false);
+    if (err) setError('E-mail se nepodařilo odeslat. Zkus to za chvíli znovu.');
+    else setSent(true);
+  };
+
+  if (forgot) {
+    return (
+      <form className="admin-card admin-login" onSubmit={sendReset}>
+        <h1 className="admin-title">
+          Nové heslo<span className="red">.</span>
+        </h1>
+        {sent ? (
+          <p>
+            Hotovo. Pokud je <strong>{email}</strong> admin účet, přišel ti e-mail s odkazem. Otevři ho v tomhle
+            prohlížeči a nastav si nové heslo.
+          </p>
+        ) : (
+          <>
+            <p>Napiš svůj e-mail a pošleme ti odkaz, přes který si nastavíš nové heslo.</p>
+            <label className="admin-field">
+              <span>E-mail</span>
+              <input type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required />
+            </label>
+            {error && <p className="admin-error">{error}</p>}
+            <button className="admin-btn" type="submit" disabled={busy}>
+              {busy ? 'Posílám…' : 'Poslat odkaz'}
+            </button>
+          </>
+        )}
+        <button
+          type="button"
+          className="admin-link"
+          onClick={() => {
+            setForgot(false);
+            setSent(false);
+            setError('');
+          }}
+        >
+          Zpět na přihlášení
+        </button>
+      </form>
+    );
+  }
 
   const submit = async e => {
     e.preventDefault();
@@ -82,6 +135,49 @@ function Login() {
       {error && <p className="admin-error">{error}</p>}
       <button className="admin-btn" type="submit" disabled={busy}>
         {busy ? 'Přihlašuji…' : 'Přihlásit'}
+      </button>
+      <button type="button" className="admin-link" onClick={() => setForgot(true)}>
+        Zapomněla jsem heslo
+      </button>
+    </form>
+  );
+}
+
+// Shown after opening the link from the password e-mail.
+function SetPassword({ onDone }) {
+  const [password, setPassword] = useState('');
+  const [again, setAgain] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const submit = async e => {
+    e.preventDefault();
+    if (password.length < 8) return setError('Heslo musí mít aspoň 8 znaků.');
+    if (password !== again) return setError('Hesla se neshodují.');
+    setBusy(true);
+    setError('');
+    const { error: err } = await supabase.auth.updateUser({ password });
+    setBusy(false);
+    if (err) setError('Heslo se nepodařilo uložit. Otevři odkaz z e-mailu znovu.');
+    else onDone();
+  };
+
+  return (
+    <form className="admin-card admin-login" onSubmit={submit}>
+      <h1 className="admin-title">
+        Nastav si heslo<span className="red">.</span>
+      </h1>
+      <label className="admin-field">
+        <span>Nové heslo</span>
+        <input type="password" autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} required />
+      </label>
+      <label className="admin-field">
+        <span>Nové heslo znovu</span>
+        <input type="password" autoComplete="new-password" value={again} onChange={e => setAgain(e.target.value)} required />
+      </label>
+      {error && <p className="admin-error">{error}</p>}
+      <button className="admin-btn" type="submit" disabled={busy}>
+        {busy ? 'Ukládám…' : 'Uložit heslo'}
       </button>
     </form>
   );
@@ -272,13 +368,22 @@ function Manager({ session }) {
 
 export default function AdminPage() {
   const [session, setSession] = useState(undefined);
+  const [recovery, setRecovery] = useState(() => new URLSearchParams(window.location.search).has('reset'));
 
   useEffect(() => {
     if (!supabase) return undefined;
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    const { data } = supabase.auth.onAuthStateChange((event, s) => {
+      setSession(s);
+      if (event === 'PASSWORD_RECOVERY') setRecovery(true);
+    });
     return () => data.subscription.unsubscribe();
   }, []);
+
+  const finishRecovery = () => {
+    setRecovery(false);
+    window.history.replaceState(null, '', `${window.location.pathname}#admin`);
+  };
 
   return (
     <main className="admin">
@@ -292,7 +397,9 @@ export default function AdminPage() {
             Zpět na web
           </a>
         </div>
-      ) : session === undefined ? null : session ? (
+      ) : session === undefined ? null : recovery && session ? (
+        <SetPassword onDone={finishRecovery} />
+      ) : session ? (
         <Manager session={session} />
       ) : (
         <Login />

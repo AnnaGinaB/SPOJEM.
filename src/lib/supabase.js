@@ -5,7 +5,13 @@ const url = import.meta.env.VITE_SUPABASE_URL;
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 // Without the keys the site still works, it just shows the built-in photos.
-export const supabase = url && key ? createClient(url, key) : null;
+export const supabase =
+  url && key
+    ? createClient(url, key, {
+        // PKCE keeps login links in the ?query part, so they don't clash with #admin / #gina links.
+        auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true },
+      })
+    : null;
 
 export const BUCKET = 'portfolio';
 

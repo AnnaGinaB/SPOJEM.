@@ -108,6 +108,7 @@
 }
 
 .admin-link {
+  justify-self: center;
   border: 0;
   background: none;
   color: var(--white);
