@@ -2,49 +2,23 @@ import nbsp from '../components/nbsp';
 
 const PACKAGES = [
   {
-    name: 'Ples foto',
-    scope: 'Jen ples',
+    name: 'Foto',
     who: ['Gina'],
-    price: '7 900 Kč',
-    items: [
-      'celý večer: nástup, předtančení, šerpování, půlnoční',
-      '200 upravených fotek do 7 dní',
-      'prvních 20 fotek do druhého dne',
-    ],
+    price: '20 000 Kč',
+    items: ['celá akce', '200 upravených fotek do 7 dní', 'prvních 20 fotek do druhého dne'],
   },
   {
-    name: 'Ples video',
-    scope: 'Jen ples',
+    name: 'Video',
     who: ['Tadeáš'],
-    price: '12 900 Kč',
-    items: [
-      'celý večer: nástup, předtančení, šerpování, půlnoční',
-      'aftermovie 2–3 minuty do 7 dní',
-      '3 reels na sítě do 7 dní',
-    ],
+    price: '20 000 Kč',
+    items: ['celá akce', 'aftermovie 2–3 minuty do 7 dní', '3 reels na sítě do 7 dní'],
   },
   {
-    name: 'Ples foto + video',
-    scope: 'Jen ples',
+    name: 'Foto + video',
     who: ['Gina', 'Tadeáš'],
-    price: '17 900 Kč',
+    price: '40 000 Kč',
     featured: true,
-    items: [
-      'celý večer: fotky i video',
-      '200 fotek do 7 dní, prvních 20 do druhého dne',
-      'aftermovie 2–3 minuty a 3 reels do 7 dní',
-    ],
-  },
-  {
-    name: 'Celý maturák',
-    scope: 'Před · Během · Po',
-    who: ['Gina', 'Tadeáš'],
-    price: '27 900 Kč',
-    items: [
-      'před: 3–4 týdny promo, 6 postů a reels, odpočet, posty pro sponzory',
-      'během: vše z balíčku Ples\u00a0foto\u00a0+\u00a0video',
-      'po: obsah na sítě i po plese',
-    ],
+    items: ['celá akce, přijdeme oba', 'vše z balíčku Foto', 'vše z balíčku Video'],
   },
 ];
 
@@ -65,7 +39,7 @@ export default function Offer() {
           {PACKAGES.map(p => (
             <li className={`package${p.featured ? ' package--featured' : ''}`} key={p.name}>
               {p.featured && <span className="package__tag">Doporučujeme</span>}
-              <p className="package__scope">{p.scope}</p>
+              {p.scope && <p className="package__scope">{p.scope}</p>}
               <h3 className="package__name">{p.name}</h3>
               <p className="package__who">
                 <span className="package__faces" aria-hidden="true">
