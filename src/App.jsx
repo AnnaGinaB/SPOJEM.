@@ -91,7 +91,7 @@ export default function App() {
     let raf = 0;
     let last = performance.now();
     const tick = (now) => {
-      if (now - last > 700 && !document.hidden) {
+      if (now - last > 1500 && !document.hidden) {
         disappear();
         appear(); // ignored if the intro just started (cooldown)
       }
@@ -130,46 +130,48 @@ export default function App() {
   return (
     <>
       <Nav />
-      <main className="hero" id="top" ref={heroRef}>
-        <div className={`hero__bg${liquidOn ? " hero__bg--on" : ""}`}>
-          {liquidOn && (
-            <LiquidEther
-              colors={["#ef4444", "#ef4444", "#ef4444"]}
-              mouseForce={20}
-              cursorSize={100}
-              persistence={0.75}
-              autoDemo={true}
-              autoSpeed={0.5}
-              autoIntensity={2.2}
-            />
-          )}
-        </div>
+      <div className="first-screen">
+        <main className="hero" id="top" ref={heroRef}>
+          <div className={`hero__bg${liquidOn ? " hero__bg--on" : ""}`}>
+            {liquidOn && (
+              <LiquidEther
+                colors={["#ef4444", "#ef4444", "#ef4444"]}
+                mouseForce={20}
+                cursorSize={100}
+                persistence={0.75}
+                autoDemo={true}
+                autoSpeed={0.5}
+                autoIntensity={2.2}
+              />
+            )}
+          </div>
 
-        <div className="hero__content">
-          <h1 className="hero__logo">
-            <button
-              type="button"
-              className="hero__replay"
-              onClick={play}
-              aria-label="Přehrát animaci loga"
-            >
-              <Logo key={run} animate={run > 0} hidden={run === 0} />
-            </button>
-          </h1>
-          <HeroIntro key={`t${run}`} animate={run > 0} hidden={run === 0} />
-        </div>
+          <div className="hero__content">
+            <h1 className="hero__logo">
+              <button
+                type="button"
+                className="hero__replay"
+                onClick={play}
+                aria-label="Přehrát animaci loga"
+              >
+                <Logo key={run} animate={run > 0} hidden={run === 0} />
+              </button>
+            </h1>
+            <HeroIntro key={`t${run}`} animate={run > 0} hidden={run === 0} />
+          </div>
 
-        <a
-          className="hero__scroll"
-          href="#jak-to-funguje"
-          aria-label="Pokračovat dolů"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 9l6 6 6-6" />
-          </svg>
-        </a>
-      </main>
-      <Marquee />
+          <a
+            className="hero__scroll"
+            href="#jak-to-funguje"
+            aria-label="Pokračovat dolů"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </a>
+        </main>
+        <Marquee />
+      </div>
     </>
   );
 }

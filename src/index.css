@@ -23,11 +23,22 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* First screen = bar on top + hero + strip, exactly one window tall.
+   The hero content sits in the middle, so the space above the logo (bar included)
+   equals the space below the text down to the strip. */
+.first-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+}
+
 .hero {
   position: relative;
   width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
+  flex: 1;
+  min-height: 0;
   display: grid;
   place-items: center;
   overflow: hidden;
