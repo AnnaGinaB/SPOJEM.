@@ -18,10 +18,15 @@ export default function App() {
   useEffect(() => {
     const el = heroRef.current;
     let shown = false; // is the hero currently on screen?
+    let lastPlay = -Infinity;
+    const COOLDOWN_MS = 2500; // never start twice in a row for one opening
 
     const appear = () => {
       if (shown) return;
       shown = true;
+      const now = performance.now();
+      if (now - lastPlay < COOLDOWN_MS) return;
+      lastPlay = now;
       play();
     };
     const disappear = () => {
@@ -69,7 +74,7 @@ export default function App() {
     const tick = now => {
       if (now - last > 700 && !document.hidden) {
         disappear();
-        appear();
+        appear(); // ignored if the intro just started (cooldown)
       }
       last = now;
       raf = requestAnimationFrame(tick);

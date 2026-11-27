@@ -32,23 +32,23 @@
 }
 
 .logo--intro .logo__dot {
-  animation: logo-dot 520ms cubic-bezier(0.34, 1.56, 0.64, 1) 1300ms both;
+  animation: logo-dot 700ms cubic-bezier(0.2, 0.9, 0.25, 1) 1150ms both;
 }
 
 @keyframes logo-focus {
   0% {
     opacity: 0;
-    transform: translate(calc(var(--dx) * 170px), calc(var(--dy) * 120px)) scale(1.35);
+    transform: translate(calc(var(--dx) * 170px), calc(var(--dy) * 120px));
   }
   30% {
     opacity: 1;
   }
   70% {
-    transform: translate(calc(var(--dx) * -6px), calc(var(--dy) * -6px)) scale(0.94);
+    transform: translate(calc(var(--dx) * -6px), calc(var(--dy) * -6px));
   }
   100% {
     opacity: 1;
-    transform: translate(0, 0) scale(1);
+    transform: translate(0, 0);
   }
 }
 
@@ -64,12 +64,18 @@
 }
 
 @keyframes logo-dot {
-  from {
+  0% {
     opacity: 0;
-    transform: scale(0);
+    transform: translateX(140px);
   }
-  to {
+  40% {
     opacity: 1;
-    transform: scale(1);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
