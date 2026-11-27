@@ -1,16 +1,45 @@
-# React + Vite
+# SPOJEM. – web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Web agentury SPOJEM. (React + Vite). Fotky do portfolia se nahrávají přes administraci a ukládají do Supabase.
 
-Currently, two official plugins are available:
+## Spuštění u sebe
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+cp .env.example .env   # doplň klíče ze Supabase
+npm run dev
+```
 
-## React Compiler
+## Supabase (jednorázové nastavení)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Založ projekt na [supabase.com](https://supabase.com).
+2. **SQL Editor** → vlož obsah `supabase/migrations/001_portfolio.sql` → Run.
+   Vytvoří tabulku `portfolio_items` a veřejné úložiště `portfolio`. Prohlížet může každý, nahrávat a mazat jen přihlášení admini.
+3. **Authentication → Users → Add user**: přidej účty pro Ginu a Tadeáše (e-mail + heslo).
+4. **Authentication → Sign In / Providers**: vypni „Allow new users to sign up“, ať si účet nemůže založit nikdo cizí.
+5. **Project Settings → API**: zkopíruj `Project URL` a `anon public` klíč do `.env` (a na hosting, viz níže).
 
-## Expanding the Oxlint configuration
+## Nasazení (Vercel)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+1. Na [vercel.com](https://vercel.com) → **Add New → Project** → vyber tenhle GitHub repozitář.
+2. Framework: **Vite** (Vercel ho pozná sám).
+3. **Environment Variables**: `VITE_SUPABASE_URL` a `VITE_SUPABASE_ANON_KEY`.
+4. Deploy. Každý push do `main` se nasadí automaticky.
+
+## Administrace
+
+Adresa webu + `#admin` (např. `https://spojem.cz/#admin`).
+Přihlas se, vyber čí portfolio a kategorii, přetáhni fotky. Web je sám zmenší a hned se ukážou na webu. Smazat jde tlačítkem u fotky.
+
+## Kde co je
+
+| Co | Soubor |
+|---|---|
+| Barvy a základní styl | `src/index.css` |
+| Logo a jeho animace | `src/components/Logo.jsx`, `Logo.css` |
+| Horní lišta | `src/components/Nav.jsx` |
+| Sekce webu | `src/sections/` |
+| Tým, texty „O mně“, kategorie portfolia | `src/sections/team.js` |
+| Balíčky a ceny | `src/sections/Offer.jsx` |
+| Administrace | `src/admin/AdminPage.jsx` |
+| Napojení na Supabase | `src/lib/supabase.js` |

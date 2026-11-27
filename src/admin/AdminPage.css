@@ -1,0 +1,268 @@
+.admin {
+  min-height: 100vh;
+  padding: 24px max(4vw, 16px) 64px;
+  background: var(--black);
+  color: var(--white);
+}
+
+.admin-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.admin-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.admin-logo {
+  display: block;
+  width: 120px;
+}
+
+.admin-user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.9375rem;
+  color: rgba(245, 245, 244, 0.6);
+}
+
+.admin-card {
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 10px;
+  background: #121317;
+  border: 1px solid rgba(245, 245, 244, 0.08);
+}
+
+.admin-login {
+  max-width: 420px;
+  margin: 12vh auto 0;
+  display: grid;
+  gap: 18px;
+}
+
+.admin-login p {
+  color: rgba(245, 245, 244, 0.7);
+  line-height: 1.6;
+}
+
+.admin-title {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.admin-field {
+  display: grid;
+  gap: 8px;
+  font-size: 0.9375rem;
+  color: rgba(245, 245, 244, 0.7);
+}
+
+.admin-field input {
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(245, 245, 244, 0.16);
+  background: var(--black);
+  color: var(--white);
+  font: inherit;
+  font-size: 16px;
+}
+
+.admin-field input:focus {
+  outline: 2px solid var(--red);
+  outline-offset: 1px;
+}
+
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.admin-error {
+  color: #ff6b74;
+  font-size: 0.9375rem;
+}
+
+.admin-link {
+  border: 0;
+  background: none;
+  color: var(--white);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.admin-row {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.admin-label {
+  font-size: 0.875rem;
+  color: rgba(245, 245, 244, 0.55);
+}
+
+.admin-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-chip {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(245, 245, 244, 0.16);
+  border-radius: 999px;
+  background: none;
+  color: rgba(245, 245, 244, 0.75);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.admin-chip.is-active {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--black);
+}
+
+.admin-count {
+  margin-left: 4px;
+  opacity: 0.55;
+}
+
+.admin-drop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  margin-top: 28px;
+  padding: 44px 20px;
+  border: 1.5px dashed rgba(245, 245, 244, 0.25);
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.admin-drop input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.admin-drop strong {
+  font-size: 1.125rem;
+}
+
+.admin-drop span {
+  font-size: 0.9375rem;
+  color: rgba(245, 245, 244, 0.6);
+}
+
+.admin-drop.is-drag,
+.admin-drop:hover {
+  border-color: var(--red);
+  background: rgba(255, 31, 45, 0.05);
+}
+
+.admin-drop.is-busy {
+  cursor: progress;
+}
+
+.admin-status {
+  margin-top: 14px;
+  font-size: 0.9375rem;
+  color: rgba(245, 245, 244, 0.75);
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-item {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--black);
+}
+
+.admin-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.admin-confirm {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  gap: 6px;
+}
+
+.admin-del {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(11, 12, 14, 0.85);
+  color: var(--white);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.admin-confirm .admin-del {
+  position: static;
+}
+
+.admin-del.is-sure {
+  background: var(--red);
+}
+
+.admin-empty {
+  grid-column: 1 / -1;
+  padding: 24px 0;
+  color: rgba(245, 245, 244, 0.5);
+}

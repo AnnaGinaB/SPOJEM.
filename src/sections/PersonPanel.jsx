@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Placeholder from '../components/Placeholder';
 import TEAM from './team';
+import { fetchPortfolio } from '../lib/supabase';
 import './PersonPanel.css';
 
 const bySlug = slug => TEAM.find(p => p.slug === slug);
@@ -11,6 +12,18 @@ const fromHash = () => bySlug(window.location.hash.slice(1)) || null;
 export default function PersonPanel() {
   const [person, setPerson] = useState(fromHash);
   const [cat, setCat] = useState('Vše');
+  const [dbWork, setDbWork] = useState(null); // photos from Supabase, null = not loaded / not connected
+
+  // Load this person's photos from the database (falls back to the built-in ones).
+  useEffect(() => {
+    if (!person) return undefined;
+    let alive = true;
+    setDbWork(null);
+    fetchPortfolio(person.slug).then(items => alive && setDbWork(items));
+    return () => {
+      alive = false;
+    };
+  }, [person]);
 
   useEffect(() => {
     const onHash = () => {
@@ -38,8 +51,9 @@ export default function PersonPanel() {
 
   if (!person) return null;
   const other = TEAM.find(p => p.slug !== person.slug);
-  const tabs = ['Vše', ...person.categories];
-  const shown = cat === 'Vše' ? person.work : person.work.filter(w => w.cat === cat);
+  const work = dbWork && dbWork.length ? dbWork : person.work;
+  const tabs = ['Vše', ...person.categories.filter(c => work.some(w => w.cat === c))];
+  const shown = cat === 'Vše' ? work : work.filter(w => w.cat === cat);
 
   return (
     <div className="panel" role="dialog" aria-modal="true" aria-labelledby="panel-name" key={person.slug}>
