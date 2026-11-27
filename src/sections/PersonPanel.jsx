@@ -16,7 +16,7 @@ const fromHash = () => bySlug(window.location.hash.slice(1)) || null;
 export default function PersonPanel() {
   const { isAdmin } = useAdmin();
   const [person, setPerson] = useState(fromHash);
-  const [cat, setCat] = useState('Vše');
+  const [cat, setCat] = useState(null); // chosen category tab (null = first one with photos)
   const [dbWork, setDbWork] = useState(null); // photos from Supabase, null = not loaded / not connected
   const [light, setLight] = useState(null); // index of the photo open in full screen
 
@@ -34,7 +34,7 @@ export default function PersonPanel() {
   useEffect(() => {
     const onHash = () => {
       setPerson(fromHash());
-      setCat('Vše');
+      setCat(null);
       setLight(null);
     };
     window.addEventListener('hashchange', onHash);
@@ -60,8 +60,11 @@ export default function PersonPanel() {
   const other = TEAM.find(p => p.slug !== person.slug);
   // Admins always work with the database list (even when empty); visitors fall back to built-in photos.
   const work = isAdmin && dbWork ? dbWork : dbWork && dbWork.length ? dbWork : person.work;
-  const tabs = ['Vše', ...person.categories.filter(c => isAdmin || work.some(w => w.cat === c))];
-  const shown = cat === 'Vše' ? work : work.filter(w => w.cat === cat);
+  // Photos are always shown sorted into categories; admins see every category, visitors only filled ones.
+  const tabs = person.categories.filter(c => isAdmin || work.some(w => w.cat === c));
+  const firstFilled = tabs.find(c => work.some(w => w.cat === c)) || tabs[0];
+  const active = tabs.includes(cat) ? cat : firstFilled;
+  const shown = work.filter(w => w.cat === active);
   const photos = shown.filter(w => w.src);
 
   return (
@@ -104,9 +107,12 @@ export default function PersonPanel() {
                 key={t}
                 type="button"
                 role="tab"
-                aria-selected={cat === t}
-                className={`panel__tab${cat === t ? ' is-active' : ''}`}
-                onClick={() => setCat(t)}
+                aria-selected={active === t}
+                className={`panel__tab${active === t ? ' is-active' : ''}`}
+                onClick={() => {
+                  setCat(t);
+                  setLight(null);
+                }}
               >
                 {t}
               </button>
@@ -114,9 +120,9 @@ export default function PersonPanel() {
           </div>
 
           {isAdmin && dbWork ? (
-            <AdminGallery person={person} items={dbWork} setItems={setDbWork} cat={cat} />
+            <AdminGallery person={person} items={dbWork} setItems={setDbWork} cat={active} />
           ) : (
-            <ul className="panel__grid" key={cat}>
+            <ul className="panel__grid" key={active}>
               {shown.map((w, i) => (
                 <li key={w.id || i}>
                   {w.src ? (

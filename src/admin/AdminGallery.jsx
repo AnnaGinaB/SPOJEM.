@@ -4,7 +4,7 @@ import './AdminGallery.css';
 
 // The same grid visitors see, but editable: drag to reorder, pick a category, delete, add.
 export default function AdminGallery({ person, items, setItems, cat }) {
-  const visible = cat === 'Vše' ? items : items.filter(i => i.cat === cat);
+  const visible = items.filter(i => i.cat === cat);
   const [dragId, setDragId] = useState(null);
   const [overId, setOverId] = useState(null);
   const [confirmId, setConfirmId] = useState(null);
@@ -74,7 +74,7 @@ export default function AdminGallery({ person, items, setItems, cat }) {
   const add = async files => {
     const list = [...files].filter(f => f.type.startsWith('image/'));
     if (!list.length) return;
-    const category = cat === 'Vše' ? person.categories[0] : cat;
+    const category = cat;
     let next = [...items];
     let sort = next.reduce((m, i) => Math.max(m, i.sort || 0), 0);
     setBusy(true);
@@ -104,7 +104,7 @@ export default function AdminGallery({ person, items, setItems, cat }) {
   return (
     <>
       <p className="agal__hint">
-        Přetažením změníš pořadí · u fotky vybereš kategorii · stejné pořadí uvidí i návštěvníci
+        Přetažením změníš pořadí · přes menu u fotky ji přesuneš do jiné kategorie · stejně to uvidí i návštěvníci
       </p>
       <ul className="panel__grid agal">
         {visible.map((item, idx) => (
@@ -204,7 +204,7 @@ export default function AdminGallery({ person, items, setItems, cat }) {
               +
             </span>
             <span>{busy ? status : 'Přidat fotky'}</span>
-            {!busy && <small>do: {cat === 'Vše' ? person.categories[0] : cat}</small>}
+            {!busy && <small>do: {cat}</small>}
           </label>
         </li>
       </ul>
