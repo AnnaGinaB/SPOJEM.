@@ -57,21 +57,13 @@ export default function App() {
       clearTimeout(settleTimer);
     };
 
-    // 1) In / out of view (v2 also notices a page hidden by opacity or covered by something else)
+    // 1) In / out of view
     let io;
     if ('IntersectionObserver' in window) {
-      const v2 = { trackVisibility: true, delay: 100 };
-      const cb = entries => {
-        const e = entries[entries.length - 1];
-        const visible = e.isIntersecting && (e.isVisible === undefined || e.isVisible);
-        if (visible) appear();
+      io = new IntersectionObserver(entries => {
+        if (entries[entries.length - 1].isIntersecting) appear();
         else disappear();
-      };
-      try {
-        io = new IntersectionObserver(cb, v2);
-      } catch {
-        io = new IntersectionObserver(cb);
-      }
+      });
       io.observe(el);
     } else {
       appear();
@@ -115,6 +107,15 @@ export default function App() {
       window.removeEventListener('pageshow', onPageShow);
     };
   }, [play]);
+
+  // Safety net: never leave the logo hidden. If nothing has started it within 2 s, play now.
+  useEffect(() => {
+    if (run !== 0) return undefined;
+    const t = setTimeout(() => {
+      if (!document.hidden) play();
+    }, 2000);
+    return () => clearTimeout(t);
+  }, [run, play]);
 
   // The liquid wakes up as the dot lands (first intro only; replays keep it running).
   useEffect(() => {
