@@ -534,3 +534,40 @@
     max-width: 520px;
   }
 }
+
+/* Who comes to the event: little faces (initials until photos arrive) + names */
+.package__who {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: rgba(245, 245, 244, 0.8);
+}
+
+.package__faces {
+  display: flex;
+}
+
+.package__face {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--white);
+  background: #23252b;
+  border: 2px solid #121317;
+}
+
+.package__face + .package__face {
+  margin-left: -9px;
+}
+
+.package--featured .package__face {
+  border-color: #1d1215;
+}

@@ -1,6 +1,7 @@
 const PACKAGES = [
   {
     name: 'Ples foto',
+    who: ['Gina'],
     price: '7 900 Kč',
     items: [
       'celý večer: nástup, předtančení, šerpování, půlnoční',
@@ -10,17 +11,20 @@ const PACKAGES = [
   },
   {
     name: 'Ples video',
+    who: ['Tadeáš'],
     price: '12 900 Kč',
     items: ['celý večer: nástup, předtančení, šerpování, půlnoční', 'aftermovie 2–3 minuty', '3 reels na sítě'],
   },
   {
     name: 'Ples foto + video',
+    who: ['Gina', 'Tadeáš'],
     price: '17 900 Kč',
     featured: true,
     items: ['vše z balíčku Ples foto', 'aftermovie 2–3 minuty', '3 reels na sítě'],
   },
   {
     name: 'Celý maturák',
+    who: ['Gina', 'Tadeáš'],
     price: '27 900 Kč',
     items: [
       'promo 3–4 týdny před plesem: 6 postů a reels, odpočet, posty pro sponzory',
@@ -39,7 +43,7 @@ export default function Offer() {
             Nabídka<span className="red">.</span>
           </h2>
           <p className="section__lead">
-            Balíčky pro maturitní plesy. Pro jiné akce ti připravíme nabídku na míru.
+            Vyber si, koho z&nbsp;nás chceš: Ginu na fotky, Tadeáše na video, nebo oba.
           </p>
         </header>
 
@@ -48,6 +52,16 @@ export default function Offer() {
             <li className={`package${p.featured ? ' package--featured' : ''}`} key={p.name}>
               {p.featured && <span className="package__tag">Doporučujeme</span>}
               <h3 className="package__name">{p.name}</h3>
+              <p className="package__who">
+                <span className="package__faces" aria-hidden="true">
+                  {p.who.map(n => (
+                    <span className="package__face" key={n}>
+                      {n[0]}
+                    </span>
+                  ))}
+                </span>
+                {p.who.join(' + ')}
+              </p>
               <p className="package__price">{p.price}</p>
               <ul className="package__items">
                 {p.items.map(it => (
