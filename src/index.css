@@ -47,7 +47,7 @@ body {
 /* The liquid fades in as the logo's dot lands */
 .hero__bg {
   opacity: 0;
-  transition: opacity 1600ms ease-out;
+  transition: opacity 1100ms ease-out;
 }
 
 .hero__bg--on {

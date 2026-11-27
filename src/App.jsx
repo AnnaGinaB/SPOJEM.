@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import LiquidEther from './components/LiquidEther';
 import Logo from './components/Logo';
 
-const LIQUID_START_MS = 1200; // the moment the dot lands
+const LIQUID_START_MS = 1450; // the moment the dot lands
 
 function prefersReducedMotion() {
   try {
