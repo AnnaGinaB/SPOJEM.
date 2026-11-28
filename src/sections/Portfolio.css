@@ -157,3 +157,21 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.strip__more {
+  display: table;
+  margin: clamp(32px, 4vw, 48px) auto 0;
+  padding: 14px 28px;
+  border: 1px solid rgba(245, 245, 244, 0.3);
+  border-radius: 999px;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.strip__more:hover {
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--black);
+}

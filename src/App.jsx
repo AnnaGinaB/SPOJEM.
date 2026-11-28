@@ -9,6 +9,7 @@ import Portfolio from "./sections/Portfolio";
 import About from "./sections/About";
 import Offer from "./sections/Offer";
 import PersonPanel from "./sections/PersonPanel";
+import PortfolioPage from "./sections/PortfolioPage";
 import "./sections/sections.css";
 
 const LIQUID_START_MS = 1450; // the moment the dot lands
@@ -183,6 +184,7 @@ export default function App() {
       <Steps />
       <Offer />
       <PersonPanel />
+      <PortfolioPage />
     </>
   );
 }

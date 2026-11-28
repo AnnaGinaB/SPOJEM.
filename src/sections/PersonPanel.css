@@ -297,3 +297,78 @@
 .panel__photo {
   width: 100%;
 }
+
+/* Portfolio page (#galerie) */
+.panel__work.gallery {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+.gallery__title {
+  text-align: center;
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.gallery__kinds {
+  display: flex;
+  justify-content: center;
+  gap: clamp(28px, 5vw, 56px);
+  margin-top: clamp(32px, 5vw, 48px);
+}
+
+.gallery__kind {
+  position: relative;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: rgba(245, 245, 244, 0.45);
+  font: inherit;
+  font-size: clamp(1.375rem, 2.6vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.gallery__kind::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.gallery__kind:hover,
+.gallery__kind.is-active {
+  color: var(--white);
+}
+
+.gallery__kind.is-active::after {
+  transform: scaleX(1);
+}
+
+.gallery__kind:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+
+.gallery__who {
+  display: block;
+  margin-top: clamp(40px, 5vw, 64px);
+  text-align: center;
+  color: rgba(245, 245, 244, 0.72);
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.gallery__who span {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

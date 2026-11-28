@@ -86,6 +86,9 @@ export default function Portfolio() {
       )}
 
       <div className="section__inner">
+        <a className="strip__more" href="#galerie">
+          Celé portfolio <span aria-hidden="true">→</span>
+        </a>
         {isAdmin && (
           <p className="strip__hint">
             Fotky sem vybereš hvězdičkou ★ u fotky ve svém portfoliu. Dokud žádnou neoznačíš, jedou tu první fotky

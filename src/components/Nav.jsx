@@ -8,7 +8,7 @@ const RIGHT = [
 ];
 
 const LEFT = [
-  { href: '#portfolio', label: 'Portfolio' },
+  { href: '#galerie', label: 'Portfolio' },
   { href: '#o-nas', label: 'O nás' },
   { href: '#nabidka', label: 'Nabídka' },
 ];
