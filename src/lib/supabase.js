@@ -54,9 +54,11 @@ const toItem = r => ({
   path: r.path,
   sort: r.sort_order,
   crop: { fx: r.focus_x ?? 50, fy: r.focus_y ?? 50, zoom: r.zoom ?? 1 },
+  featured: !!r.featured,
+  person: r.person,
 });
 
-const ITEM_COLS = 'id, person, category, path, alt, sort_order, created_at, focus_x, focus_y, zoom';
+const ITEM_COLS = 'id, person, category, path, alt, sort_order, created_at, focus_x, focus_y, zoom, featured';
 
 // Portfolio items of one person in the order set by the admin.
 export async function fetchPortfolio(person) {
@@ -98,6 +100,27 @@ export async function saveOrder(items) {
 
 export async function setCategory(id, category) {
   const { error } = await supabase.from('portfolio_items').update({ category }).eq('id', id);
+  if (error) throw error;
+}
+
+// Photos for the moving strip on the home page: starred ones, or (if none yet) the first photos of each portfolio.
+export async function fetchHighlights() {
+  if (!supabase) return null;
+  const base = () =>
+    supabase.from('portfolio_items').select(ITEM_COLS).order('sort_order', { ascending: true }).order('created_at', {
+      ascending: false,
+    });
+  let { data, error } = await base().eq('featured', true);
+  if (!error && data.length === 0) ({ data, error } = await base().limit(24));
+  if (error) {
+    console.error('Výběr fotek se nepodařilo načíst:', error.message);
+    return null;
+  }
+  return data.map(toItem);
+}
+
+export async function setFeatured(id, featured) {
+  const { error } = await supabase.from('portfolio_items').update({ featured }).eq('id', id);
   if (error) throw error;
 }
 

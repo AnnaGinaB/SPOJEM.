@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { addPortfolioItem, deletePortfolioItem, saveOrder, setCategory, setItemCrop } from '../lib/supabase';
+import { addPortfolioItem, deletePortfolioItem, saveOrder, setCategory, setFeatured, setItemCrop } from '../lib/supabase';
 import { cropStyle } from '../lib/crop';
 import CropEditor from './CropEditor';
 import './AdminGallery.css';
@@ -63,6 +63,18 @@ export default function AdminGallery({ person, items, setItems, cat }) {
     }
   };
 
+  const toggleFeatured = async item => {
+    const prev = items;
+    setItems(items.map(i => (i.id === item.id ? { ...i, featured: !i.featured } : i)));
+    try {
+      await setFeatured(item.id, !item.featured);
+      report(null);
+    } catch (err) {
+      setItems(prev);
+      report(err);
+    }
+  };
+
   const remove = async item => {
     setConfirmId(null);
     try {
@@ -107,7 +119,7 @@ export default function AdminGallery({ person, items, setItems, cat }) {
   return (
     <>
       <p className="agal__hint">
-        Přetažením změníš pořadí · přes menu u fotky ji přesuneš do jiné kategorie · stejně to uvidí i návštěvníci
+        Přetažením změníš pořadí · menu u fotky ji přesune do jiné kategorie · ★ ji pošle i na hlavní stránku
       </p>
       <ul className="panel__grid agal">
         {visible.map((item, idx) => (
@@ -147,9 +159,20 @@ export default function AdminGallery({ person, items, setItems, cat }) {
             </div>
 
             <span className="agal__num">{idx + 1}</span>
-            <button type="button" className="agal__cropbtn" onClick={() => setCropItem(item)}>
-              Výřez
-            </button>
+            <div className="agal__top">
+              <button
+                type="button"
+                className={`agal__star${item.featured ? ' is-on' : ''}`}
+                onClick={() => toggleFeatured(item)}
+                aria-pressed={item.featured}
+                title={item.featured ? 'Je na hlavní stránce' : 'Přidat na hlavní stránku'}
+              >
+                ★ {item.featured ? 'Na hlavní' : 'Na hlavní?'}
+              </button>
+              <button type="button" className="agal__cropbtn" onClick={() => setCropItem(item)}>
+                Výřez
+              </button>
+            </div>
 
             <div className="agal__bar">
               <select

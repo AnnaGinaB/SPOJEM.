@@ -22,3 +22,7 @@ alter table public.site_images
   add column focus_x real not null default 50 check (focus_x between 0 and 100),
   add column focus_y real not null default 50 check (focus_y between 0 and 100),
   add column zoom real not null default 1 check (zoom between 1 and 4);
+
+-- Photos marked with a star in a personal portfolio also run in the strip on the home page
+alter table public.portfolio_items add column featured boolean not null default false;
+create index portfolio_items_featured_idx on public.portfolio_items (featured) where featured;
