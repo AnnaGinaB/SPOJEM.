@@ -1,5 +1,6 @@
 import EditableImage from '../components/EditableImage';
 import nbsp from '../components/nbsp';
+import { useAdmin } from '../admin/AdminContext';
 
 const STEPS = [
   {
@@ -20,6 +21,10 @@ const STEPS = [
 ];
 
 export default function Steps() {
+  const { isAdmin, images } = useAdmin();
+  // With photos uploaded (or while editing) the steps show them; otherwise a compact numbered version.
+  const withPhotos = isAdmin || STEPS.some(s => images[`steps-${s.word.toLowerCase()}`]);
+
   return (
     <section className="section" id="jak-to-funguje" aria-labelledby="steps-title">
       <div className="section__inner">
@@ -32,10 +37,16 @@ export default function Steps() {
           </p>
         </header>
 
-        <ol className="steps">
-          {STEPS.map(s => (
+        <ol className={`steps${withPhotos ? '' : ' steps--numbers'}`}>
+          {STEPS.map((s, i) => (
             <li className="step" key={s.word}>
-              <EditableImage slot={`steps-${s.word.toLowerCase()}`} label={`${s.word} akcí`} ratio="4 / 5" />
+              {withPhotos ? (
+                <EditableImage slot={`steps-${s.word.toLowerCase()}`} label={`${s.word} akcí`} ratio="4 / 5" />
+              ) : (
+                <span className="step__num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+              )}
               <p className="step__word">
                 {s.word}
                 <span className="red">.</span>

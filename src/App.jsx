@@ -168,7 +168,7 @@ export default function App() {
 
           <a
             className="hero__scroll"
-            href="#jak-to-funguje"
+            href="#portfolio"
             aria-label="Pokračovat dolů"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -178,8 +178,8 @@ export default function App() {
         </main>
         <Marquee />
       </div>
-      <Steps />
       <Portfolio />
+      <Steps />
       <About />
       <Offer />
       <PersonPanel />

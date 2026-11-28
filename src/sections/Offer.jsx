@@ -60,6 +60,10 @@ export default function Offer() {
             </li>
           ))}
         </ul>
+
+        <p className="offer__custom">
+          Jiná akce? <a href="#kontakt">Napiš nám</a> a&nbsp;připravíme nabídku na míru.
+        </p>
       </div>
     </section>
   );

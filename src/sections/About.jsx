@@ -64,8 +64,8 @@ export default function About() {
               SPOJEM. vzniklo na Tiimi<span className="red">.</span>
             </h3>
             <p>
-              Jsme z&nbsp;Tiimiakatemie Praha, bakalářského programu Inovativní podnikání na PEF ČZU. Místo přednášek
-              tu od prvního dne děláme vlastní projekty pro skutečné klienty, se skutečným rizikem.
+              Jsme z&nbsp;Tiimiakatemie Praha (Inovativní podnikání, PEF ČZU), kde se podnikání učíme na skutečných
+              projektech pro skutečné klienty.
             </p>
           </div>
           <ol className="pillars">
@@ -73,7 +73,6 @@ export default function About() {
               <li className="pillar" key={p.title}>
                 <span className="pillar__num">{String(i + 1).padStart(2, '0')}</span>
                 <h4 className="pillar__title">{p.title}</h4>
-                <p className="pillar__text">{p.text}</p>
               </li>
             ))}
           </ol>
