@@ -27,7 +27,8 @@ export default function About() {
           </h2>
           <p className="section__lead">
             Jsme studenti Tiimiakatemie s&nbsp;vášní pro foto a video a se zkušenostmi z&nbsp;focení akcí. Jsme tým Gen Z,
-            na který se můžeš spolehnout a který ví, co dnes na sítích funguje.
+            na který se můžeš spolehnout. Víme, co je zrovna in, a&nbsp;vytvoříme vám obsah, který lidi budou chtít
+            sdílet a který vám pomůže prodat další akci.
           </p>
         </header>
 
