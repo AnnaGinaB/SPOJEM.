@@ -9,7 +9,7 @@ const PILLARS = [
   },
   {
     title: 'Inovujeme a reflektujeme',
-    text: 'Po každé akci spolu rozebereme, co fungovalo, a zkoušíme nové postupy. Další akce je proto zase o kus lepší.',
+    text: 'Zkoušíme nové formáty a sledujeme trendy. Zpětná vazba od klienta i od týmu nás po každé akci posune dál.',
   },
   {
     title: 'Kouč a tým za zády',
