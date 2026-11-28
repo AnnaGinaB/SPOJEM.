@@ -46,6 +46,12 @@ export default function About() {
                 <span className="person__body">
                   <span className="person__name">{p.name}</span>
                   <span className="person__role">{p.role}</span>
+                  <span className="person__cta">
+                    Zobrazit portfolio
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
                 </span>
               </a>
             </li>
