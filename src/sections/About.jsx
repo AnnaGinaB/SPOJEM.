@@ -5,7 +5,7 @@ import TEAM from './team';
 const PILLARS = [
   {
     title: 'Skutečná firma, ne školní projekt',
-    text: 'Za každou akcí stojíme vlastním jménem a vlastními penězi.',
+    text: 'Místo přednášek tu vedeme vlastní firmu se skutečnými klienty a skutečnými penězi na trhu s reálnou konkurencí.',
   },
   {
     title: 'Inovujeme a reflektujeme',
