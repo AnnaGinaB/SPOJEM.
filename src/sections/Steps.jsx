@@ -5,17 +5,17 @@ import { useAdmin } from '../admin/AdminContext';
 const STEPS = [
   {
     word: 'Před',
-    title: 'Nalákáme lidi na tvoji akci',
+    title: 'Nalákáme lidi na vaši akci',
     text: 'Tři až čtyři týdny předem chystáme posty, reels a odpočet na sítě, včetně příspěvků pro sponzory. Pomáhají prodat víc lístků.',
   },
   {
     word: 'Během',
     title: 'Zachytíme atmosféru',
-    text: 'Fotograf a kameraman jsou s tebou celý večer, od příchodu hostů přes hlavní momenty až po půlnoční.',
+    text: 'Fotograf a kameraman jsou s vámi celý večer, od příchodu hostů přes hlavní momenty až po půlnoční.',
   },
   {
     word: 'Po',
-    title: 'Prvních 20 fotek máš druhý den',
+    title: 'Prvních 20 fotek máte druhý den',
     text: 'Prvních 20 fotek do druhého dne, 200 fotek, reels a aftermovie do 7 dní.',
   },
 ];

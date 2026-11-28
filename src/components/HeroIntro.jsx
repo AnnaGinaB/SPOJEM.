@@ -10,7 +10,7 @@ export default function HeroIntro({ animate = false, hidden = false }) {
       <p className="hero-intro__claim">
         Před<span className="red">.</span> Během<span className="red">.</span> Po<span className="red">.</span>
       </p>
-      <p className="hero-intro__lead">Fotky, reels i&nbsp;aftermovie z&nbsp;tvé akce od jednoho týmu.</p>
+      <p className="hero-intro__lead">Fotky, reels i&nbsp;aftermovie z&nbsp;vaší akce od jednoho týmu.</p>
     </div>
   );
 }

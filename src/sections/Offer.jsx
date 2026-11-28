@@ -31,7 +31,7 @@ export default function Offer() {
             Nabídka<span className="red">.</span>
           </h2>
           <p className="section__lead">
-            Vyber si, koho z&nbsp;nás chceš: Ginu na fotky, Tadeáše na video, nebo oba.
+            Vyberte si, koho z&nbsp;nás chcete: Ginu na fotky, Tadeáše na video, nebo oba.
           </p>
         </header>
 
@@ -62,7 +62,7 @@ export default function Offer() {
         </ul>
 
         <p className="offer__custom">
-          Jiná akce? <a href="#kontakt">Napiš nám</a> a&nbsp;připravíme nabídku na míru.
+          Jiná akce? <a href="#kontakt">Napište nám</a> a&nbsp;připravíme nabídku na míru.
         </p>
       </div>
     </section>
