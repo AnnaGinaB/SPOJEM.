@@ -62,7 +62,7 @@ export default function About() {
         <div className="tiimi">
           <div className="tiimi__intro">
             <h3 className="tiimi__title">
-              SPOJEM. vzniklo na Tiimi<span className="red">.</span>
+              SPOJEM. vzniklo na Tiimiakatemii<span className="red">.</span>
             </h3>
             <p>
               Tiimiakatemie je finská vysoká škola, která od roku 1993 učí podnikání praxí. V&nbsp;Praze funguje jako
