@@ -26,7 +26,7 @@ export default function About() {
             O nás<span className="red">.</span>
           </h2>
           <p className="section__lead">
-            Jsme studenti Tiimiakatemie s&nbsp;vášní pro foto a video a se zkušenostmi z&nbsp;focení akcí. Jsme tým Gen Z,
+            Jsme studenti Tiimiakatemie a&nbsp;za objektivem jsme na akcích doma. Spojuje nás praxe, drive a&nbsp;vášeň pro nejlepší možný výsledek. Jsme tým Gen Z,
             na který se můžete spolehnout. Víme, co je zrovna in, a&nbsp;vytvoříme vám obsah, který lidi budou chtít
             sdílet a který vám pomůže prodat další akci.
           </p>
