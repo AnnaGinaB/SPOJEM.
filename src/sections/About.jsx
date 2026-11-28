@@ -26,8 +26,8 @@ export default function About() {
             O nás<span className="red">.</span>
           </h2>
           <p className="section__lead">
-            Jsme dva a na akci přijdeme spolu. Jeden fotí, druhý točí, a od prvního postu po aftermovie máš jeden
-            kontakt.
+            Jsme studenti Tiimiakatemie s&nbsp;vášní pro foto a video a se zkušenostmi z&nbsp;focení akcí. Na tvoji akci
+            přijdeme spolu a od prvního postu po aftermovie máš jeden kontakt.
           </p>
         </header>
 
