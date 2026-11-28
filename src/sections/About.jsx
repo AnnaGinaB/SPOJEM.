@@ -66,8 +66,7 @@ export default function About() {
             </h3>
             <p>
               Tiimiakatemie je finská vysoká škola, která od roku 1993 učí podnikání praxí. V&nbsp;Praze funguje jako
-              bakalářský program Inovativní podnikání na PEF ČZU. Místo přednášek tu vedeme vlastní firmu se skutečnými
-              klienty a skutečnými penězi, na trhu se skutečnou konkurencí.
+              bakalářský program Inovativní podnikání na PEF ČZU.
             </p>
           </div>
           <ol className="pillars">
