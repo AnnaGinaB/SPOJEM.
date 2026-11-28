@@ -65,7 +65,7 @@ export default function About() {
               SPOJEM. vzniklo na Tiimi<span className="red">.</span>
             </h3>
             <p>
-              Tiimiakatemie je finská metoda, která od roku 1993 učí podnikání praxí. V&nbsp;Praze funguje jako
+              Tiimiakatemie je finská vysoká škola, která od roku 1993 učí podnikání praxí. V&nbsp;Praze funguje jako
               bakalářský program Inovativní podnikání na PEF ČZU. Místo přednášek tu vedeme vlastní firmu se skutečnými
               klienty a skutečnými penězi, na trhu se skutečnou konkurencí.
             </p>
