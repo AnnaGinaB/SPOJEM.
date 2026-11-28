@@ -179,8 +179,8 @@ export default function App() {
         <Marquee />
       </div>
       <Portfolio />
-      <Steps />
       <About />
+      <Steps />
       <Offer />
       <PersonPanel />
     </>
