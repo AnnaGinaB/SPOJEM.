@@ -92,16 +92,6 @@ export default function Portfolio() {
             z portfolií.
           </p>
         )}
-        <div className="strip__links">
-          {TEAM.map(t => (
-            <a key={t.slug} className="strip__link" href={`#${t.slug}`}>
-              Portfolio – {t.name}
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
-          ))}
-        </div>
       </div>
 
       {light !== null && photos?.length > 0 && (
