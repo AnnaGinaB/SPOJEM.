@@ -4,16 +4,16 @@ import TEAM from './team';
 
 const PILLARS = [
   {
-    title: 'Učíme se na akcích',
-    text: 'Žádné případové studie z učebnice. Každou akci, kterou nafotíme, spolu vyhodnotíme a ta další je díky tomu lepší.',
+    title: 'Skutečná firma, ne školní projekt',
+    text: 'Za každou akcí stojíme vlastním jménem a vlastními penězi.',
   },
   {
-    title: 'Tým víc než jednotlivec',
-    text: 'Pravidelně se scházíme v kruhu s celým týmem, sdílíme, co se povedlo a co ne, a učíme se z toho rychleji než každý sám.',
+    title: 'Inovujeme a reflektujeme',
+    text: 'Po každé akci spolu rozebereme, co fungovalo, a zkoušíme nové postupy. Další akce je proto zase o kus lepší.',
   },
   {
-    title: 'Kouči a mentoři v zádech',
-    text: 'Máme kolem sebe kouče, mentory a síť Tiimiakatemie po celém světě. Když nevíme, máme se koho zeptat.',
+    title: 'Kouč a tým za zády',
+    text: 'Nejsme v tom sami. Máme kouče s byznysovou praxí, tým lidí, kteří řeší podobné projekty, a síť Tiimiakatemií po celém světě.',
   },
 ];
 
@@ -64,8 +64,9 @@ export default function About() {
               SPOJEM. vzniklo na Tiimi<span className="red">.</span>
             </h3>
             <p>
-              Jsme z&nbsp;Tiimiakatemie Praha (Inovativní podnikání, PEF ČZU), kde se podnikání učíme na skutečných
-              projektech pro skutečné klienty.
+              Tiimiakatemie je finská metoda, která od roku 1993 učí podnikání praxí. V&nbsp;Praze funguje jako
+              bakalářský program Inovativní podnikání na PEF ČZU. Místo přednášek tu vedeme vlastní firmu se skutečnými
+              klienty a skutečnými penězi.
             </p>
           </div>
           <ol className="pillars">
@@ -73,6 +74,7 @@ export default function About() {
               <li className="pillar" key={p.title}>
                 <span className="pillar__num">{String(i + 1).padStart(2, '0')}</span>
                 <h4 className="pillar__title">{p.title}</h4>
+                <p className="pillar__text">{p.text}</p>
               </li>
             ))}
           </ol>
